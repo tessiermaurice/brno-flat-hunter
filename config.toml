@@ -19,6 +19,9 @@ per_m2 = 40
 
 [flat]
 min_area = 50
+# Size matters most: points grow from 5 at min_area to size_points_max here.
+size_full_at = 100
+size_points_max = 35
 # Points per layout. Layouts not listed here are skipped.
 layouts = { "2+1" = 15, "3+kk" = 12, "3+1" = 13, "4+kk" = 11, "4+1" = 11, "5+kk" = 9, "5+1" = 9, "2+kk" = 10 }
 

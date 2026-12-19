@@ -64,6 +64,11 @@ class ScoreTest(unittest.TestCase):
         self.assertGreater(flat(outdoor=True)["score"], flat()["score"])
         self.assertGreater(flat(layout="2+1")["score"], flat(layout="2+kk")["score"])
 
+    def test_bigger_beats_cheaper(self):
+        big = flat(rent=21000, fees=4000, area=70, layout="2+kk")
+        small = flat(rent=17000, fees=4000, area=55, layout="2+kk")
+        self.assertGreater(big["score"], small["score"] + 5)
+
     def test_over_budget_needs_a_great_flat(self):
         ok = flat(rent=22000, fees=4000, garden=True, area=85)
         meh = flat(rent=22500, fees=4000, district="Bystrc", area=52, layout="2+kk")

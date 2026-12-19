@@ -51,15 +51,17 @@ def score(item, cfg):
 
     total = item["total"]
     if total <= b["comfortable_max"]:
-        # Cheaper is a little better, but anything in budget is fine.
-        pts = 30 - 6 * max(0, total - 18000) / max(1, b["comfortable_max"] - 18000)
+        # Anything in budget is fine: cheaper only nudges the score, size decides.
+        pts = 20 - 4 * max(0, total - 15000) / max(1, b["comfortable_max"] - 15000)
     else:
         over = (total - b["comfortable_max"]) / max(1, b["hard_max"] - b["comfortable_max"])
-        pts = 20 - 15 * over
+        pts = 14 - 10 * over
     parts.append(("price", round(pts)))
 
     area = item.get("area") or cfg["flat"]["min_area"]
-    parts.append(("size", round(min(20, 8 + 12 * (area - 50) / 35))))
+    f = cfg["flat"]
+    size_share = (area - f["min_area"]) / max(1, f["size_full_at"] - f["min_area"])
+    parts.append(("size", round(5 + (f["size_points_max"] - 5) * min(1, max(0, size_share)))))
 
     parts.append(("layout", cfg["flat"]["layouts"].get(item.get("layout"), 0)))
 
@@ -84,7 +86,7 @@ def score(item, cfg):
         parts.append(("no agency", ex["private_owner"]))
 
     raw = sum(p for _, p in parts)
-    max_raw = 30 + 20 + max(cfg["flat"]["layouts"].values()) + loc["preferred_points"] + ex["garden"] + ex["private_owner"]
+    max_raw = 20 + cfg["flat"]["size_points_max"] + max(cfg["flat"]["layouts"].values()) + loc["preferred_points"] + ex["garden"] + ex["private_owner"]
     return round(100 * raw / max_raw), parts
 
 

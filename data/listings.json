@@ -448,11 +448,11 @@
    "score_parts": [
     [
      "price",
-     25
+     17
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -503,15 +503,15 @@
    "private": false,
    "reject": null,
    "rent": 18400,
-   "score": 56,
+   "score": 58,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     20
+     34
     ],
     [
      "layout",
@@ -640,15 +640,15 @@
    "private": true,
    "reject": null,
    "rent": 21000,
-   "score": 53,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     15
+     17
     ],
     [
      "layout",
@@ -704,11 +704,11 @@
    "private": true,
    "reject": null,
    "rent": 15000,
-   "score": 63,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
@@ -1060,15 +1060,15 @@
    "private": true,
    "reject": null,
    "rent": 20900,
-   "score": 58,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     17
+     12
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -1125,15 +1125,15 @@
    "private": true,
    "reject": null,
    "rent": 19700,
-   "score": 69,
+   "score": 60,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     14
+     16
     ],
     [
      "layout",
@@ -1239,11 +1239,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     16
+     19
     ],
     [
      "layout",
@@ -1707,15 +1707,15 @@
    "private": true,
    "reject": null,
    "rent": 21900,
-   "score": 56,
+   "score": 47,
    "score_parts": [
     [
      "price",
-     20
+     14
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -2026,11 +2026,11 @@
    "score_parts": [
     [
      "price",
-     10
+     8
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -2129,11 +2129,11 @@
    "score_parts": [
     [
      "price",
-     14
+     10
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -2305,15 +2305,15 @@
    "private": true,
    "reject": null,
    "rent": 22500,
-   "score": 35,
+   "score": 29,
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -2539,15 +2539,15 @@
    "private": true,
    "reject": null,
    "rent": 23000,
-   "score": 61,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
-     14
+     16
     ],
     [
      "layout",
@@ -2611,11 +2611,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     13
+     15
     ],
     [
      "layout",
@@ -2876,15 +2876,15 @@
    "private": true,
    "reject": null,
    "rent": 10000,
-   "score": 61,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     30
+     20
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -2944,7 +2944,7 @@
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
@@ -3000,15 +3000,15 @@
    "private": true,
    "reject": null,
    "rent": 22500,
-   "score": 47,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -3110,11 +3110,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -3256,11 +3256,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     17
+     20
     ],
     [
      "layout",
@@ -3552,15 +3552,15 @@
    "private": true,
    "reject": null,
    "rent": 22000,
-   "score": 43,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -3622,11 +3622,11 @@
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     20
+     26
     ],
     [
      "layout",
@@ -3683,15 +3683,15 @@
    "private": true,
    "reject": null,
    "rent": 15900,
-   "score": 76,
+   "score": 68,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     18
+     23
     ],
     [
      "layout",
@@ -3837,11 +3837,11 @@
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     20
+     26
     ],
     [
      "layout",
@@ -3934,15 +3934,15 @@
    "private": true,
    "reject": null,
    "rent": 15900,
-   "score": 75,
+   "score": 68,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     20
+     26
     ],
     [
      "layout",
@@ -4004,11 +4004,11 @@
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     18
+     23
     ],
     [
      "layout",
@@ -4070,11 +4070,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -4130,15 +4130,15 @@
    "private": true,
    "reject": null,
    "rent": 16500,
-   "score": 66,
+   "score": 52,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -4281,7 +4281,7 @@
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
@@ -4385,11 +4385,11 @@
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -4527,11 +4527,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     19
+     25
     ],
     [
      "layout",
@@ -4591,11 +4591,11 @@
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
-     14
+     16
     ],
     [
      "layout",
@@ -4655,11 +4655,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     13
+     15
     ],
     [
      "layout",
@@ -4711,15 +4711,15 @@
    "private": true,
    "reject": null,
    "rent": 14500,
-   "score": 61,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     30
+     19
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -4771,15 +4771,15 @@
    "private": true,
    "reject": null,
    "rent": 16000,
-   "score": 58,
+   "score": 43,
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -4920,11 +4920,11 @@
    "score_parts": [
     [
      "price",
-     27
+     18
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -5019,15 +5019,15 @@
    "private": false,
    "reject": null,
    "rent": 20500,
-   "score": 59,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -5291,11 +5291,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     20
+     32
     ],
     [
      "layout",
@@ -5351,15 +5351,15 @@
    "private": true,
    "reject": null,
    "rent": 16000,
-   "score": 60,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -5412,11 +5412,11 @@
    "private": true,
    "reject": null,
    "rent": 17000,
-   "score": 75,
+   "score": 62,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
@@ -5518,15 +5518,15 @@
    "private": true,
    "reject": null,
    "rent": 16000,
-   "score": 67,
+   "score": 52,
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -5864,15 +5864,15 @@
    "reject": null,
    "rent": 25800,
    "roommate": false,
-   "score": 68,
+   "score": 76,
    "score_parts": [
     [
      "price",
-     12
+     9
     ],
     [
      "size",
-     20
+     35
     ],
     [
      "layout",
@@ -5983,15 +5983,15 @@
    "private": true,
    "reject": null,
    "rent": 22000,
-   "score": 50,
+   "score": 39,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -6125,15 +6125,15 @@
    "reject": null,
    "rent": 19800,
    "roommate": false,
-   "score": 67,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -6191,15 +6191,15 @@
    "reject": null,
    "rent": 17000,
    "roommate": false,
-   "score": 69,
+   "score": 59,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     13
+     15
     ],
     [
      "layout",
@@ -6301,15 +6301,15 @@
    "reject": null,
    "rent": 23000,
    "roommate": false,
-   "score": 54,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -6367,15 +6367,15 @@
    "reject": null,
    "rent": 21000,
    "roommate": false,
-   "score": 51,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     12
+     9
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -6473,15 +6473,15 @@
    "reject": null,
    "rent": 18000,
    "roommate": false,
-   "score": 51,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -6533,15 +6533,15 @@
    "reject": null,
    "rent": 16000,
    "roommate": false,
-   "score": 86,
+   "score": 74,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     13
+     14
     ],
     [
      "layout",
@@ -6641,15 +6641,15 @@
    "reject": null,
    "rent": 19500,
    "roommate": false,
-   "score": 72,
+   "score": 59,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -6707,15 +6707,15 @@
    "reject": null,
    "rent": 20000,
    "roommate": false,
-   "score": 67,
+   "score": 60,
    "score_parts": [
     [
      "price",
-     12
+     9
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -6778,11 +6778,11 @@
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -6843,15 +6843,15 @@
    "reject": null,
    "rent": 24000,
    "roommate": false,
-   "score": 51,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -6914,11 +6914,11 @@
    "score_parts": [
     [
      "price",
-     14
+     10
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -6992,15 +6992,15 @@
    "reject": null,
    "rent": 21000,
    "roommate": false,
-   "score": 58,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     14
+     10
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -7058,15 +7058,15 @@
    "reject": null,
    "rent": 20000,
    "roommate": false,
-   "score": 72,
+   "score": 62,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     13
+     14
     ],
     [
      "layout",
@@ -7116,15 +7116,15 @@
    "reject": null,
    "rent": 20000,
    "roommate": false,
-   "score": 73,
+   "score": 62,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     13
+     14
     ],
     [
      "layout",
@@ -7188,11 +7188,11 @@
    "reject": null,
    "rent": 18900,
    "roommate": false,
-   "score": 71,
+   "score": 60,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
@@ -7248,15 +7248,15 @@
    "reject": null,
    "rent": 19900,
    "roommate": false,
-   "score": 79,
+   "score": 64,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -7364,15 +7364,15 @@
    "reject": null,
    "rent": 19000,
    "roommate": false,
-   "score": 61,
+   "score": 49,
    "score_parts": [
     [
      "price",
-     25
+     17
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -7473,15 +7473,15 @@
    "reject": null,
    "rent": 20000,
    "roommate": false,
-   "score": 65,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -7539,11 +7539,11 @@
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -7595,15 +7595,15 @@
    "reject": null,
    "rent": 22000,
    "roommate": false,
-   "score": 48,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     14
+     16
     ],
     [
      "layout",
@@ -7662,15 +7662,15 @@
    "reject": null,
    "rent": 17500,
    "roommate": false,
-   "score": 61,
+   "score": 47,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -7730,15 +7730,15 @@
    "reject": null,
    "rent": 19500,
    "roommate": false,
-   "score": 85,
+   "score": 76,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -7796,15 +7796,15 @@
    "reject": null,
    "rent": 20500,
    "roommate": false,
-   "score": 50,
+   "score": 41,
    "score_parts": [
     [
      "price",
-     17
+     12
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -7864,15 +7864,15 @@
    "reject": null,
    "rent": 19900,
    "roommate": false,
-   "score": 67,
+   "score": 59,
    "score_parts": [
     [
      "price",
-     18
+     13
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -7937,15 +7937,15 @@
    "reject": null,
    "rent": 22000,
    "roommate": false,
-   "score": 62,
+   "score": 57,
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     13
+     15
     ],
     [
      "layout",
@@ -7999,15 +7999,15 @@
    "reject": null,
    "rent": 18500,
    "roommate": false,
-   "score": 56,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     25
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -8073,15 +8073,15 @@
    "reject": null,
    "rent": 21000,
    "roommate": false,
-   "score": 58,
+   "score": 51,
    "score_parts": [
     [
      "price",
-     18
+     12
     ],
     [
      "size",
-     13
+     14
     ],
     [
      "layout",
@@ -8192,15 +8192,15 @@
    "reject": null,
    "rent": 23900,
    "roommate": false,
-   "score": 54,
+   "score": 51,
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     12
+     13
     ],
     [
      "layout",
@@ -8441,15 +8441,15 @@
    "private": false,
    "reject": null,
    "rent": 18000,
-   "score": 58,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -8566,11 +8566,11 @@
    "private": false,
    "reject": null,
    "rent": 15000,
-   "score": 70,
+   "score": 58,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
@@ -8641,11 +8641,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     17
+     20
     ],
     [
      "layout",
@@ -8855,11 +8855,11 @@
    "score_parts": [
     [
      "price",
-     12
+     9
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -8971,11 +8971,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     13
+     15
     ],
     [
      "layout",
@@ -9038,11 +9038,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -9104,15 +9104,15 @@
    "private": false,
    "reject": null,
    "rent": 20000,
-   "score": 58,
+   "score": 49,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -9179,11 +9179,11 @@
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -9251,15 +9251,15 @@
    "private": false,
    "reject": null,
    "rent": 20000,
-   "score": 63,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     27
+     18
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -9321,15 +9321,15 @@
    "private": false,
    "reject": null,
    "rent": 23000,
-   "score": 40,
+   "score": 36,
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -9441,11 +9441,11 @@
    "score_parts": [
     [
      "price",
-     17
+     12
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -9507,15 +9507,15 @@
    "private": false,
    "reject": null,
    "rent": 22900,
-   "score": 61,
+   "score": 58,
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -9582,11 +9582,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     16
+     19
     ],
     [
      "layout",
@@ -9653,11 +9653,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     20
+     29
     ],
     [
      "layout",
@@ -9724,11 +9724,11 @@
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     20
+     28
     ],
     [
      "layout",
@@ -9889,11 +9889,11 @@
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -9955,15 +9955,15 @@
    "private": false,
    "reject": null,
    "rent": 12000,
-   "score": 55,
+   "score": 57,
    "score_parts": [
     [
      "price",
-     30
+     20
     ],
     [
      "size",
-     20
+     35
     ],
     [
      "layout",
@@ -10075,7 +10075,7 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -10146,7 +10146,7 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -10213,11 +10213,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     16
+     19
     ],
     [
      "layout",
@@ -10275,15 +10275,15 @@
    "private": false,
    "reject": null,
    "rent": 21000,
-   "score": 50,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -10443,11 +10443,11 @@
    "private": false,
    "reject": null,
    "rent": 18000,
-   "score": 53,
+   "score": 42,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
@@ -10607,15 +10607,15 @@
    "private": false,
    "reject": null,
    "rent": 21000,
-   "score": 52,
+   "score": 47,
    "score_parts": [
     [
      "price",
-     18
+     12
     ],
     [
      "size",
-     17
+     20
     ],
     [
      "layout",
@@ -10736,15 +10736,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 36,
+   "score": 29,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -10860,11 +10860,11 @@
    "score_parts": [
     [
      "price",
-     20
+     14
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -10931,7 +10931,7 @@
    "score_parts": [
     [
      "price",
-     15
+     10
     ],
     [
      "size",
@@ -11051,7 +11051,7 @@
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
@@ -11122,11 +11122,11 @@
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -11193,11 +11193,11 @@
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -11411,7 +11411,7 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
@@ -11477,15 +11477,15 @@
    "private": false,
    "reject": null,
    "rent": 20000,
-   "score": 50,
+   "score": 39,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -11547,15 +11547,15 @@
    "private": false,
    "reject": null,
    "rent": 22990,
-   "score": 41,
+   "score": 36,
    "score_parts": [
     [
      "price",
-     9
+     7
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -11622,11 +11622,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -11693,11 +11693,11 @@
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     15
+     17
     ],
     [
      "layout",
@@ -11764,11 +11764,11 @@
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -11831,11 +11831,11 @@
    "score_parts": [
     [
      "price",
-     7
+     5
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -11898,11 +11898,11 @@
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -11960,15 +11960,15 @@
    "private": false,
    "reject": null,
    "rent": 22500,
-   "score": 39,
+   "score": 36,
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -12084,11 +12084,11 @@
    "score_parts": [
     [
      "price",
-     25
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -12199,15 +12199,15 @@
    "private": false,
    "reject": null,
    "rent": 24990,
-   "score": 50,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     13
+     9
     ],
     [
      "size",
-     16
+     19
     ],
     [
      "layout",
@@ -12363,15 +12363,15 @@
    "private": false,
    "reject": null,
    "rent": 19500,
-   "score": 59,
+   "score": 47,
    "score_parts": [
     [
      "price",
-     25
+     17
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -12435,15 +12435,15 @@
    "private": false,
    "reject": null,
    "rent": 22400,
-   "score": 60,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     10
+     8
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -12510,11 +12510,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -12577,11 +12577,11 @@
    "score_parts": [
     [
      "price",
-     18
+     13
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -12643,15 +12643,15 @@
    "private": false,
    "reject": null,
    "rent": 21000,
-   "score": 61,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
-     14
+     15
     ],
     [
      "layout",
@@ -12762,15 +12762,15 @@
    "private": false,
    "reject": null,
    "rent": 22700,
-   "score": 61,
+   "score": 55,
    "score_parts": [
     [
      "price",
-     12
+     8
     ],
     [
      "size",
-     15
+     16
     ],
     [
      "layout",
@@ -12886,11 +12886,11 @@
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -12997,15 +12997,15 @@
    "private": false,
    "reject": null,
    "rent": 18500,
-   "score": 51,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -13215,11 +13215,11 @@
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -13282,11 +13282,11 @@
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -13348,15 +13348,15 @@
    "private": false,
    "reject": null,
    "rent": 21500,
-   "score": 58,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -13423,7 +13423,7 @@
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
@@ -13490,11 +13490,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     19
+     25
     ],
     [
      "layout",
@@ -13561,11 +13561,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     16
+     19
     ],
     [
      "layout",
@@ -13632,11 +13632,11 @@
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -13703,11 +13703,11 @@
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -13868,11 +13868,11 @@
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     15
+     17
     ],
     [
      "layout",
@@ -13930,15 +13930,15 @@
    "private": false,
    "reject": null,
    "rent": 22050,
-   "score": 61,
+   "score": 56,
    "score_parts": [
     [
      "price",
-     14
+     10
     ],
     [
      "size",
-     13
+     15
     ],
     [
      "layout",
@@ -14000,11 +14000,11 @@
    "private": false,
    "reject": null,
    "rent": 17000,
-   "score": 60,
+   "score": 49,
    "score_parts": [
     [
      "price",
-     27
+     18
     ],
     [
      "size",
@@ -14080,15 +14080,15 @@
    "private": false,
    "reject": null,
    "rent": 24000,
-   "score": 54,
+   "score": 47,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -14204,11 +14204,11 @@
    "score_parts": [
     [
      "price",
-     11
+     8
     ],
     [
      "size",
-     19
+     24
     ],
     [
      "layout",
@@ -14270,11 +14270,11 @@
    "private": false,
    "reject": null,
    "rent": 23500,
-   "score": 47,
+   "score": 43,
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
@@ -14336,11 +14336,11 @@
    "private": false,
    "reject": null,
    "rent": 17000,
-   "score": 61,
+   "score": 49,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
@@ -14411,11 +14411,11 @@
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -14526,15 +14526,15 @@
    "private": false,
    "reject": null,
    "rent": 17490,
-   "score": 49,
+   "score": 37,
    "score_parts": [
     [
      "price",
-     27
+     18
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -14597,7 +14597,7 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -14811,11 +14811,11 @@
    "score_parts": [
     [
      "price",
-     20
+     14
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -14931,11 +14931,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     12
+     13
     ],
     [
      "layout",
@@ -14993,15 +14993,15 @@
    "private": false,
    "reject": null,
    "rent": 23000,
-   "score": 49,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     12
+     9
     ],
     [
      "size",
-     20
+     31
     ],
     [
      "layout",
@@ -15166,11 +15166,11 @@
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -15228,11 +15228,11 @@
    "private": false,
    "reject": null,
    "rent": 21500,
-   "score": 53,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     18
+     12
     ],
     [
      "size",
@@ -15348,7 +15348,7 @@
    "score_parts": [
     [
      "price",
-     10
+     8
     ],
     [
      "size",
@@ -15463,15 +15463,15 @@
    "private": false,
    "reject": null,
    "rent": 19000,
-   "score": 66,
+   "score": 60,
    "score_parts": [
     [
      "price",
-     25
+     17
     ],
     [
      "size",
-     17
+     21
     ],
     [
      "layout",
@@ -15631,11 +15631,11 @@
    "private": false,
    "reject": null,
    "rent": 19000,
-   "score": 68,
+   "score": 57,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -15701,15 +15701,15 @@
    "private": false,
    "reject": null,
    "rent": 21500,
-   "score": 55,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -15775,11 +15775,11 @@
    "score_parts": [
     [
      "price",
-     9
+     7
     ],
     [
      "size",
-     19
+     24
     ],
     [
      "layout",
@@ -15847,15 +15847,15 @@
    "private": false,
    "reject": null,
    "rent": 16000,
-   "score": 53,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -15971,11 +15971,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -16042,11 +16042,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -16113,11 +16113,11 @@
    "score_parts": [
     [
      "price",
-     17
+     12
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -16228,15 +16228,15 @@
    "private": false,
    "reject": null,
    "rent": 16500,
-   "score": 64,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     14
+     15
     ],
     [
      "layout",
@@ -16303,7 +16303,7 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
@@ -16419,7 +16419,7 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -16481,15 +16481,15 @@
    "private": false,
    "reject": null,
    "rent": 15500,
-   "score": 47,
+   "score": 33,
    "score_parts": [
     [
      "price",
-     29
+     19
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -16547,15 +16547,15 @@
    "private": false,
    "reject": null,
    "rent": 24000,
-   "score": 58,
+   "score": 56,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     17
+     21
     ],
     [
      "layout",
@@ -16670,11 +16670,11 @@
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     20
+     27
     ],
     [
      "layout",
@@ -16785,15 +16785,15 @@
    "private": false,
    "reject": null,
    "rent": 17000,
-   "score": 67,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     27
+     18
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -16856,11 +16856,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -16922,15 +16922,15 @@
    "private": false,
    "reject": null,
    "rent": 23000,
-   "score": 42,
+   "score": 39,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     13
+     15
     ],
     [
      "layout",
@@ -16993,11 +16993,11 @@
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -17104,15 +17104,15 @@
    "private": false,
    "reject": null,
    "rent": 23500,
-   "score": 64,
+   "score": 55,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     15
+     16
     ],
     [
      "layout",
@@ -17174,15 +17174,15 @@
    "private": false,
    "reject": null,
    "rent": 20000,
-   "score": 62,
+   "score": 68,
    "score_parts": [
     [
      "price",
-     16
+     11
     ],
     [
      "size",
-     20
+     35
     ],
     [
      "layout",
@@ -17240,15 +17240,15 @@
    "private": false,
    "reject": null,
    "rent": 25900,
-   "score": 67,
+   "score": 62,
    "score_parts": [
     [
      "price",
-     16
+     11
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -17310,15 +17310,15 @@
    "private": false,
    "reject": null,
    "rent": 21500,
-   "score": 58,
+   "score": 49,
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -17380,15 +17380,15 @@
    "private": false,
    "reject": null,
    "rent": 19050,
-   "score": 54,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     13
+     14
     ],
     [
      "layout",
@@ -17455,11 +17455,11 @@
    "score_parts": [
     [
      "price",
-     20
+     14
     ],
     [
      "size",
-     13
+     14
     ],
     [
      "layout",
@@ -17530,11 +17530,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     12
+     13
     ],
     [
      "layout",
@@ -17645,15 +17645,15 @@
    "private": false,
    "reject": null,
    "rent": 18900,
-   "score": 53,
+   "score": 41,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -17716,11 +17716,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -17783,11 +17783,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     15
+     16
     ],
     [
      "layout",
@@ -17850,11 +17850,11 @@
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -17916,15 +17916,15 @@
    "private": false,
    "reject": null,
    "rent": 19990,
-   "score": 72,
+   "score": 59,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -17986,15 +17986,15 @@
    "private": false,
    "reject": null,
    "rent": 14500,
-   "score": 65,
+   "score": 51,
    "score_parts": [
     [
      "price",
-     30
+     19
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -18052,15 +18052,15 @@
    "private": false,
    "reject": null,
    "rent": 19900,
-   "score": 68,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -18128,15 +18128,15 @@
    "private": false,
    "reject": null,
    "rent": 18900,
-   "score": 45,
+   "score": 35,
    "score_parts": [
     [
      "price",
-     25
+     17
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -18194,15 +18194,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 83,
+   "score": 85,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     20
+     35
     ],
     [
      "layout",
@@ -18269,11 +18269,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     19
+     24
     ],
     [
      "layout",
@@ -18536,11 +18536,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     15
+     18
     ],
     [
      "layout",
@@ -18602,15 +18602,15 @@
    "private": false,
    "reject": null,
    "rent": 20000,
-   "score": 50,
+   "score": 37,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -18672,11 +18672,11 @@
    "private": false,
    "reject": null,
    "rent": 19500,
-   "score": 64,
+   "score": 53,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
@@ -18787,15 +18787,15 @@
    "private": false,
    "reject": null,
    "rent": 24900,
-   "score": 38,
+   "score": 33,
    "score_parts": [
     [
      "price",
-     11
+     8
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -18906,11 +18906,11 @@
    "private": false,
    "reject": null,
    "rent": 22900,
-   "score": 40,
+   "score": 36,
    "score_parts": [
     [
      "price",
-     11
+     8
     ],
     [
      "size",
@@ -18976,15 +18976,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 57,
+   "score": 49,
    "score_parts": [
     [
      "price",
-     16
+     11
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -19051,11 +19051,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -19171,11 +19171,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -19286,15 +19286,15 @@
    "private": false,
    "reject": null,
    "rent": 20990,
-   "score": 49,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -19357,7 +19357,7 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -19419,11 +19419,11 @@
    "private": false,
    "reject": null,
    "rent": 16900,
-   "score": 58,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
@@ -19489,15 +19489,15 @@
    "private": false,
    "reject": null,
    "rent": 23500,
-   "score": 36,
+   "score": 29,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -19565,11 +19565,11 @@
    "private": false,
    "reject": null,
    "rent": 23900,
-   "score": 44,
+   "score": 41,
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
@@ -19636,11 +19636,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -19707,11 +19707,11 @@
    "score_parts": [
     [
      "price",
-     17
+     12
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -19925,11 +19925,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     18
+     22
     ],
     [
      "layout",
@@ -20089,15 +20089,15 @@
    "private": false,
    "reject": null,
    "rent": 20000,
-   "score": 81,
+   "score": 83,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     20
+     35
     ],
     [
      "layout",
@@ -20159,15 +20159,15 @@
    "private": false,
    "reject": null,
    "rent": 21900,
-   "score": 48,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -20230,11 +20230,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -20301,7 +20301,7 @@
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
@@ -20421,7 +20421,7 @@
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
@@ -20541,11 +20541,11 @@
    "score_parts": [
     [
      "price",
-     18
+     12
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -20607,15 +20607,15 @@
    "private": false,
    "reject": null,
    "rent": 20990,
-   "score": 54,
+   "score": 44,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -20682,11 +20682,11 @@
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     20
+     33
     ],
     [
      "layout",
@@ -20749,7 +20749,7 @@
    "score_parts": [
     [
      "price",
-     25
+     17
     ],
     [
      "size",
@@ -20816,11 +20816,11 @@
    "score_parts": [
     [
      "price",
-     27
+     18
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -20882,15 +20882,15 @@
    "private": false,
    "reject": null,
    "rent": 17500,
-   "score": 61,
+   "score": 47,
    "score_parts": [
     [
      "price",
-     30
+     19
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -20961,11 +20961,11 @@
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -21023,15 +21023,15 @@
    "private": false,
    "reject": null,
    "rent": 19000,
-   "score": 56,
+   "score": 43,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -21098,11 +21098,11 @@
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     17
+     20
     ],
     [
      "layout",
@@ -21160,11 +21160,11 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 36,
+   "score": 34,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
@@ -21284,11 +21284,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -21360,15 +21360,15 @@
    "private": true,
    "reject": null,
    "rent": 21000,
-   "score": 58,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -21484,11 +21484,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -21601,15 +21601,15 @@
    "private": false,
    "reject": null,
    "rent": 16000,
-   "score": 62,
+   "score": 49,
    "score_parts": [
     [
      "price",
-     27
+     18
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -21671,15 +21671,15 @@
    "private": false,
    "reject": null,
    "rent": 17500,
-   "score": 69,
+   "score": 59,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     13
+     14
     ],
     [
      "layout",
@@ -21746,7 +21746,7 @@
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
@@ -21866,11 +21866,11 @@
    "score_parts": [
     [
      "price",
-     16
+     11
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -21936,15 +21936,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 54,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     18
+     12
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -22104,11 +22104,11 @@
    "private": false,
    "reject": null,
    "rent": 25000,
-   "score": 58,
+   "score": 48,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
@@ -22175,11 +22175,11 @@
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -22290,15 +22290,15 @@
    "private": false,
    "reject": null,
    "rent": 18000,
-   "score": 69,
+   "score": 60,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     12
+     13
     ],
     [
      "layout",
@@ -22360,15 +22360,15 @@
    "private": false,
    "reject": null,
    "rent": 23900,
-   "score": 46,
+   "score": 42,
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -22431,7 +22431,7 @@
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
@@ -22502,11 +22502,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -22569,11 +22569,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -22636,11 +22636,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     16
+     19
     ],
     [
      "layout",
@@ -22756,11 +22756,11 @@
    "score_parts": [
     [
      "price",
-     16
+     12
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -22827,7 +22827,7 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -22946,11 +22946,11 @@
    "score_parts": [
     [
      "price",
-     11
+     8
     ],
     [
      "size",
-     20
+     25
     ],
     [
      "layout",
@@ -23057,15 +23057,15 @@
    "private": false,
    "reject": null,
    "rent": 24000,
-   "score": 35,
+   "score": 33,
    "score_parts": [
     [
      "price",
-     7
+     5
     ],
     [
      "size",
-     15
+     17
     ],
     [
      "layout",
@@ -23177,11 +23177,11 @@
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     15
+     17
     ],
     [
      "layout",
@@ -23293,11 +23293,11 @@
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -23364,7 +23364,7 @@
    "score_parts": [
     [
      "price",
-     16
+     11
     ],
     [
      "size",
@@ -23430,15 +23430,15 @@
    "private": false,
    "reject": null,
    "rent": 22500,
-   "score": 43,
+   "score": 36,
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -23500,15 +23500,15 @@
    "private": false,
    "reject": null,
    "rent": 18400,
-   "score": 61,
+   "score": 48,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -23566,15 +23566,15 @@
    "private": false,
    "reject": null,
    "rent": 21000,
-   "score": 59,
+   "score": 52,
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
-     14
+     15
     ],
     [
      "layout",
@@ -23837,15 +23837,15 @@
    "private": true,
    "reject": null,
    "rent": 16900,
-   "score": 64,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -24097,7 +24097,7 @@
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
@@ -24201,11 +24201,11 @@
    "score_parts": [
     [
      "price",
-     27
+     18
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -24339,15 +24339,15 @@
    "private": true,
    "reject": null,
    "rent": 13900,
-   "score": 81,
+   "score": 71,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -24409,15 +24409,15 @@
    "private": true,
    "reject": null,
    "rent": 18500,
-   "score": 61,
+   "score": 48,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -24469,15 +24469,15 @@
    "private": true,
    "reject": null,
    "rent": 13900,
-   "score": 66,
+   "score": 53,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -24945,15 +24945,15 @@
    "private": true,
    "reject": null,
    "rent": 22000,
-   "score": 64,
+   "score": 55,
    "score_parts": [
     [
      "price",
-     17
+     12
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -25009,15 +25009,15 @@
    "private": true,
    "reject": null,
    "rent": 13900,
-   "score": 71,
+   "score": 55,
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -25351,11 +25351,11 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -25416,7 +25416,7 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -25517,11 +25517,11 @@
    "private": true,
    "reject": null,
    "rent": 23000,
-   "score": 47,
+   "score": 43,
    "score_parts": [
     [
      "price",
-     10
+     8
     ],
     [
      "size",
@@ -25937,11 +25937,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -26042,15 +26042,15 @@
    "private": true,
    "reject": null,
    "rent": 20000,
-   "score": 67,
+   "score": 57,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     12
+     13
     ],
     [
      "layout",
@@ -26147,11 +26147,11 @@
    "private": false,
    "reject": null,
    "rent": 20500,
-   "score": 54,
+   "score": 44,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -26209,15 +26209,15 @@
    "private": true,
    "reject": null,
    "rent": 22000,
-   "score": 64,
+   "score": 62,
    "score_parts": [
     [
      "price",
-     13
+     10
     ],
     [
      "size",
-     15
+     18
     ],
     [
      "layout",
@@ -26275,15 +26275,15 @@
    "private": true,
    "reject": null,
    "rent": 19900,
-   "score": 64,
+   "score": 55,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -26461,7 +26461,7 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
@@ -26566,11 +26566,11 @@
    "private": true,
    "reject": null,
    "rent": 22000,
-   "score": 55,
+   "score": 48,
    "score_parts": [
     [
      "price",
-     15
+     10
     ],
     [
      "size",
@@ -26825,15 +26825,15 @@
    "private": true,
    "reject": null,
    "rent": 19000,
-   "score": 65,
+   "score": 60,
    "score_parts": [
     [
      "price",
-     16
+     11
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -27552,15 +27552,15 @@
    "private": true,
    "reject": null,
    "rent": 24900,
-   "score": 64,
+   "score": 61,
    "score_parts": [
     [
      "price",
-     12
+     9
     ],
     [
      "size",
-     14
+     16
     ],
     [
      "layout",
@@ -27929,11 +27929,11 @@
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -28767,15 +28767,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 50,
+   "score": 57,
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     20
+     33
     ],
     [
      "layout",
@@ -28946,15 +28946,15 @@
    "private": true,
    "reject": null,
    "rent": 24000,
-   "score": 65,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -29051,15 +29051,15 @@
    "private": true,
    "reject": null,
    "rent": 26500,
-   "score": 50,
+   "score": 46,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -29121,15 +29121,15 @@
    "private": false,
    "reject": null,
    "rent": 23990,
-   "score": 42,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -29610,15 +29610,15 @@
    "private": false,
    "reject": null,
    "rent": 23990,
-   "score": 38,
+   "score": 33,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -29832,11 +29832,11 @@
    "private": false,
    "reject": null,
    "rent": 19000,
-   "score": 53,
+   "score": 43,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
@@ -30011,15 +30011,15 @@
    "private": false,
    "reject": null,
    "rent": 21000,
-   "score": 64,
+   "score": 56,
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -30077,11 +30077,11 @@
    "private": true,
    "reject": null,
    "rent": 18990,
-   "score": 55,
+   "score": 48,
    "score_parts": [
     [
      "price",
-     16
+     11
     ],
     [
      "size",
@@ -30375,15 +30375,15 @@
    "private": false,
    "reject": null,
    "rent": 24000,
-   "score": 55,
+   "score": 53,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     17
+     20
     ],
     [
      "layout",
@@ -30597,15 +30597,15 @@
    "private": false,
    "reject": null,
    "rent": 24000,
-   "score": 42,
+   "score": 37,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     8
+     5
     ],
     [
      "layout",
@@ -30784,11 +30784,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     19
+     24
     ],
     [
      "layout",
@@ -30854,15 +30854,15 @@
    "private": true,
    "reject": null,
    "rent": 19000,
-   "score": 60,
+   "score": 47,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -31154,15 +31154,15 @@
    "private": false,
    "reject": null,
    "rent": 19700,
-   "score": 50,
+   "score": 41,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     13
+     15
     ],
     [
      "layout",
@@ -31216,15 +31216,15 @@
    "private": false,
    "reject": null,
    "rent": 20500,
-   "score": 47,
+   "score": 43,
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
-     15
+     17
     ],
     [
      "layout",
@@ -31399,11 +31399,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     15
+     18
     ],
     [
      "layout",
@@ -31499,11 +31499,11 @@
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     16
+     19
     ],
     [
      "layout",
@@ -31838,11 +31838,11 @@
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     16
+     19
     ],
     [
      "layout",
@@ -32290,15 +32290,15 @@
    "private": false,
    "reject": null,
    "rent": 20000,
-   "score": 71,
+   "score": 63,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     17
+     20
     ],
     [
      "layout",
@@ -32360,15 +32360,15 @@
    "private": true,
    "reject": null,
    "rent": 18000,
-   "score": 65,
+   "score": 53,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -32508,15 +32508,15 @@
    "private": false,
    "reject": null,
    "rent": 19000,
-   "score": 62,
+   "score": 48,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -32686,11 +32686,11 @@
    "score_parts": [
     [
      "price",
-     17
+     12
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -32908,15 +32908,15 @@
    "private": false,
    "reject": null,
    "rent": 19500,
-   "score": 49,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     14
+     10
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -33081,15 +33081,15 @@
    "private": true,
    "reject": null,
    "rent": 17900,
-   "score": 88,
+   "score": 87,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     20
+     32
     ],
     [
      "layout",
@@ -33151,15 +33151,15 @@
    "private": true,
    "reject": null,
    "rent": 22000,
-   "score": 64,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     12
+     13
     ],
     [
      "layout",
@@ -33299,15 +33299,15 @@
    "private": false,
    "reject": null,
    "rent": 23000,
-   "score": 39,
+   "score": 34,
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -33633,11 +33633,11 @@
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -33854,11 +33854,11 @@
    "score_parts": [
     [
      "price",
-     17
+     12
     ],
     [
      "size",
-     9
+     7
     ],
     [
      "layout",
@@ -34041,15 +34041,15 @@
    "private": false,
    "reject": null,
    "rent": 16000,
-   "score": 50,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -34259,15 +34259,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 40,
+   "score": 35,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -34325,15 +34325,15 @@
    "private": true,
    "reject": null,
    "rent": 20000,
-   "score": 72,
+   "score": 61,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",
@@ -34399,15 +34399,15 @@
    "private": true,
    "reject": null,
    "rent": 23000,
-   "score": 42,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -34469,15 +34469,15 @@
    "private": true,
    "reject": null,
    "rent": 15900,
-   "score": 92,
+   "score": 84,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     20
+     26
     ],
     [
      "layout",
@@ -34539,15 +34539,15 @@
    "private": false,
    "reject": null,
    "rent": 17000,
-   "score": 69,
+   "score": 64,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     20
+     28
     ],
     [
      "layout",
@@ -34640,15 +34640,15 @@
    "private": true,
    "reject": null,
    "rent": 22000,
-   "score": 68,
+   "score": 71,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     20
+     29
     ],
     [
      "layout",
@@ -34749,15 +34749,15 @@
    "private": false,
    "reject": null,
    "rent": 25000,
-   "score": 57,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     15
+     17
     ],
     [
      "layout",
@@ -34893,15 +34893,15 @@
    "private": false,
    "reject": null,
    "rent": 16500,
-   "score": 45,
+   "score": 32,
    "score_parts": [
     [
      "price",
-     28
+     18
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -35111,15 +35111,15 @@
    "private": false,
    "reject": null,
    "rent": 18000,
-   "score": 66,
+   "score": 56,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     15
+     16
     ],
     [
      "layout",
@@ -35212,11 +35212,11 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 43,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     15
+     11
     ],
     [
      "size",
@@ -35278,15 +35278,15 @@
    "private": true,
    "reject": null,
    "rent": 23500,
-   "score": 53,
+   "score": 48,
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -35387,15 +35387,15 @@
    "private": true,
    "reject": null,
    "rent": 19900,
-   "score": 75,
+   "score": 68,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     20
+     26
     ],
     [
      "layout",
@@ -35453,15 +35453,15 @@
    "private": false,
    "reject": null,
    "rent": 23000,
-   "score": 40,
+   "score": 33,
    "score_parts": [
     [
      "price",
-     12
+     9
     ],
     [
      "size",
-     9
+     6
     ],
     [
      "layout",
@@ -35553,7 +35553,7 @@
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -35650,15 +35650,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 48,
+   "score": 47,
    "score_parts": [
     [
      "price",
-     11
+     8
     ],
     [
      "size",
-     19
+     24
     ],
     [
      "layout",
@@ -35833,15 +35833,15 @@
    "private": false,
    "reject": null,
    "rent": 24000,
-   "score": 40,
+   "score": 37,
    "score_parts": [
     [
      "price",
-     6
+     5
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -36020,15 +36020,15 @@
    "private": false,
    "reject": null,
    "rent": 23000,
-   "score": 37,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     5
+     4
     ],
     [
      "size",
-     17
+     20
     ],
     [
      "layout",
@@ -36160,15 +36160,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 46,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
-     18
+     22
     ],
     [
      "layout",
@@ -36343,15 +36343,15 @@
    "private": true,
    "reject": null,
    "rent": 15900,
-   "score": 80,
+   "score": 72,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     18
+     23
     ],
     [
      "layout",
@@ -36452,11 +36452,11 @@
    "private": false,
    "reject": null,
    "rent": 19900,
-   "score": 49,
+   "score": 41,
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
@@ -36596,15 +36596,15 @@
    "private": true,
    "reject": null,
    "rent": 20700,
-   "score": 63,
+   "score": 56,
    "score_parts": [
     [
      "price",
-     20
+     14
     ],
     [
      "size",
-     16
+     18
     ],
     [
      "layout",
@@ -36666,11 +36666,11 @@
    "private": true,
    "reject": null,
    "rent": 23000,
-   "score": 48,
+   "score": 43,
    "score_parts": [
     [
      "price",
-     10
+     7
     ],
     [
      "size",
@@ -36740,15 +36740,15 @@
    "private": false,
    "reject": null,
    "rent": 17000,
-   "score": 82,
+   "score": 76,
    "score_parts": [
     [
      "price",
-     26
+     17
     ],
     [
      "size",
-     19
+     25
     ],
     [
      "layout",
@@ -36806,11 +36806,11 @@
    "private": false,
    "reject": null,
    "rent": 23000,
-   "score": 52,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     19
+     13
     ],
     [
      "size",
@@ -36872,15 +36872,15 @@
    "private": false,
    "reject": null,
    "rent": 22000,
-   "score": 56,
+   "score": 45,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -37055,11 +37055,11 @@
    "private": false,
    "reject": null,
    "rent": 23500,
-   "score": 45,
+   "score": 41,
    "score_parts": [
     [
      "price",
-     8
+     6
     ],
     [
      "size",
@@ -37277,11 +37277,11 @@
    "private": true,
    "reject": null,
    "rent": 20000,
-   "score": 65,
+   "score": 54,
    "score_parts": [
     [
      "price",
-     25
+     16
     ],
     [
      "size",
@@ -37776,15 +37776,15 @@
    "private": false,
    "reject": null,
    "rent": 24090,
-   "score": 33,
+   "score": 28,
    "score_parts": [
     [
      "price",
-     7
+     5
     ],
     [
      "size",
-     8
+     6
     ],
     [
      "layout",
@@ -37838,15 +37838,15 @@
    "private": false,
    "reject": null,
    "rent": 21800,
-   "score": 48,
+   "score": 38,
    "score_parts": [
     [
      "price",
-     18
+     12
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -38099,15 +38099,15 @@
    "private": false,
    "reject": null,
    "rent": 19900,
-   "score": 59,
+   "score": 50,
    "score_parts": [
     [
      "price",
-     18
+     13
     ],
     [
      "size",
-     10
+     8
     ],
     [
      "layout",
@@ -38204,15 +38204,15 @@
    "private": false,
    "reject": null,
    "rent": 19000,
-   "score": 56,
+   "score": 44,
    "score_parts": [
     [
      "price",
-     27
+     17
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -38422,15 +38422,15 @@
    "private": true,
    "reject": null,
    "rent": 22900,
-   "score": 68,
+   "score": 57,
    "score_parts": [
     [
      "price",
-     24
+     16
     ],
     [
      "size",
-     11
+     10
     ],
     [
      "layout",
@@ -38492,15 +38492,15 @@
    "private": false,
    "reject": null,
    "rent": 16300,
-   "score": 57,
+   "score": 44,
    "score_parts": [
     [
      "price",
-     29
+     18
     ],
     [
      "size",
-     10
+     9
     ],
     [
      "layout",

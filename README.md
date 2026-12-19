@@ -13,8 +13,8 @@ It runs for free on GitHub Actions. Nothing has to stay on at home.
 
 | Part | Points |
 |---|---|
-| Total price (rent + fees + energy) | up to 30; drops steeply between 25 000 and 28 000 |
-| Size | 8 at 50 m², up to 20 at 85 m²+ |
+| Size (matters most) | 5 at 50 m², up to 35 at 100 m²+ |
+| Total price (rent + fees + energy) | 16 to 20 anywhere in budget (cheaper only nudges it); 14 down to 4 between 25 000 and 28 000 |
 | Layout | 2+1: 15, 3+1: 13, 3+kk: 12, 4+: 11, 2+kk: 10 |
 | Location | Zábrdovice / Veveří / Stránice / Žabovřesky: 20, other central parts: 12, otherwise by distance |
 | Outdoor | balcony/loggia/terrace: 8, garden: 14 |
