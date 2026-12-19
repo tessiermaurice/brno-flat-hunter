@@ -1,0 +1,49 @@
+# Brno flat hunter: your search. Edit and push, the next run picks it up.
+
+[budget]
+# Total monthly cost = rent + service fees + energy. When a listing does not
+# say what the fees are, they are estimated (see fee_estimate below).
+comfortable_max = 25000   # happy up to here
+hard_max = 28000          # only if the flat is really great
+# A flat between comfortable_max and hard_max is only sent to WhatsApp
+# when its score is at least this high.
+over_budget_min_score = 75
+
+# Below this the listing is almost always one room in a shared flat.
+min_rent = 10000
+
+[fee_estimate]
+# Used only when the listing gives no fees: base + per_m2 * area.
+base = 1500
+per_m2 = 40
+
+[flat]
+min_area = 50
+# Points per layout. Layouts not listed here are skipped.
+layouts = { "2+1" = 15, "3+kk" = 12, "3+1" = 13, "4+kk" = 11, "4+1" = 11, "5+kk" = 9, "5+1" = 9, "2+kk" = 10 }
+
+[location]
+# Parts of Brno you were recommended. Matching is accent-insensitive.
+preferred = ["Zábrdovice", "Veveří", "Stránice", "Žabovřesky"]
+preferred_points = 20
+# Also central and nice. Smaller bonus.
+good = ["Brno-střed", "Staré Brno", "Trnitá", "Černá Pole", "Královo Pole", "Ponava", "Masarykova čtvrť", "Lesná", "Husovice", "Štýřice", "Pisárky"]
+good_points = 12
+# For everything else: points by distance from náměstí Svobody.
+center = [49.1951, 16.6078]
+distance_points = [[2.0, 10], [3.5, 6], [6.0, 2]]   # [up to km, points]
+
+[extras]
+outdoor = 8      # balcony, loggia or terrace
+garden = 14      # replaces the outdoor points when there is a garden
+private_owner = 8
+# true = agency listings are dropped completely.
+# false = kept on the page, scored lower, never sent to WhatsApp.
+exclude_agencies = false
+
+[alerts]
+# Morning digest: listings first seen since the last digest.
+digest_min_score = 55
+digest_max_items = 10
+# Instant message for an exceptional new flat (good flats go fast).
+instant_min_score = 80
