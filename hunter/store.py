@@ -62,6 +62,8 @@ def merge(state, fetched, ok_sources):
         if history and history[-1][1] != item["rent"]:
             history.append([ts, item["rent"]])
         merged = {**old, **item, **kept}
+        if refetched and "detail_error" not in item:
+            merged.pop("detail_error", None)   # a good read clears an earlier failure
         merged.update(last_seen=ts, misses=0, active=True, price_history=history,
                       detail_keys=item["detail_keys"] if refetched else old.get("detail_keys", []))
         db[lid] = merged

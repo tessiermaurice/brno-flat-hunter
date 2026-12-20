@@ -251,5 +251,33 @@ class BezrealitkyAdvertPageTest(unittest.TestCase):
         self.assertEqual(b.read_advert({"equipped": "VYBAVENY"})["furnished"], "yes")
 
 
+class AuditFollowUpTest(unittest.TestCase):
+    def test_reasons_always_add_up_to_the_score(self):
+        for kw in ({}, {"lat": None, "lon": None}, {"garden": True}, {"private": False}):
+            it = flat(**kw)
+            got, most = sum(p[1] for p in it["score_parts"]), sum(p[2] for p in it["score_parts"])
+            self.assertEqual(it["score"], round(100 * got / most), kw)
+
+    def test_dead_advert_check_details(self):
+        from hunter.sources import ulovdomov as u
+        item = {"id": "ulovdomov:77", "url": "x"}
+        def broken(url):
+            raise OSError("site down")
+        self.assertTrue(u.still_online(item, where=broken))
+        self.assertFalse(u.still_online(item, where=lambda url: "https://livendo.cz/pronajem/byty/brno"))
+        old = {"published": "2023-05-23", "rent": 13900, "layout": "2+1", "area": 72}
+        self.assertFalse(u._worth_checking({**old, "layout": "1+kk"}, CFG, date(2026, 12, 20)))
+        self.assertFalse(u._worth_checking({**old, "published": None}, CFG, date(2026, 12, 20)))
+
+    def test_a_good_detail_read_clears_an_earlier_failure(self):
+        from hunter import store
+        db = {"listings": {}, "runs": []}
+        first = {"id": "bazos:1", "source": "bazos", "rent": 15000, "detail_error": "timeout", "detail_keys": ["detail_error"]}
+        again = {"id": "bazos:1", "source": "bazos", "rent": 15000, "area": 60, "parser": 2, "detail_keys": ["area", "parser"]}
+        store.merge(db, [first], {"bazos"})
+        store.merge(db, [again], {"bazos"})
+        self.assertNotIn("detail_error", db["listings"]["bazos:1"])
+
+
 if __name__ == "__main__":
     unittest.main()

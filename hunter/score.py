@@ -114,6 +114,8 @@ def score(item, cfg):
     if near and item.get("lat") and item.get("lon"):
         km = _km(item["lat"], item["lon"], *loc["center"])
         parts.append((f"{km:.1f} km to centre", round(near * max(0, 1 - km / loc["centre_zero_km"])), near))
+    elif near:
+        parts.append(("not on the map", 0, near))
 
     fresh = cfg.get("freshness") or {}
     if fresh and item.get("days") is not None:
@@ -122,6 +124,8 @@ def score(item, cfg):
         share = min(1, max(0, (fresh["zero_at_days"] - item["days"]) / span))
         label = "1 day on offer" if item["days"] == 1 else f"{item['days']} days on offer"
         parts.append((label, round(fresh["points"] * share), fresh["points"]))
+    elif fresh:
+        parts.append(("advert date unknown", 0, fresh["points"]))
 
     raw = sum(p[1] for p in parts)
     max_raw = near + fresh.get("points", 0) + b.get("price_points", 20) + cfg["flat"]["size_points_max"] + max(cfg["flat"]["layouts"].values()) + loc["preferred_points"] + ex["garden"] + ex["private_owner"] + ex.get("unfurnished", 0)
