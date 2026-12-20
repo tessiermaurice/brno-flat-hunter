@@ -19,20 +19,32 @@ price_points_at_max = 20
 over_budget_points = 6
 
 # Below this the listing is almost always one room in a shared flat.
-min_rent = 10000
+min_rent = 7000
+
+[household]
+# How many people will live in the flat. Some adverts charge water and services by the person.
+people = 2
 
 [fee_estimate]
 # Used only when the listing gives no fees: base + per_m2 * area.
 base = 1500
 per_m2 = 40
+# Used when the listing gives its fees but says electricity or gas come on top with no figure
+# ("služby 1 000 Kč + přepis elektřiny a plynu na nájemce").
+energy_base = 1000        # electricity and gas on top, or electricity that also heats the flat
+energy_per_m2 = 30
+electricity_base = 600    # only electricity on top (gas alone is the difference between the two)
+electricity_per_m2 = 10
 
 [flat]
-min_area = 50
+min_area = 25
 # Size matters most: points grow from 5 at min_area to size_points_max here.
 size_full_at = 100
 size_points_max = 35
-# Points per layout. Layouts not listed here are skipped.
-layouts = { "2+1" = 15, "3+kk" = 12, "3+1" = 13, "4+kk" = 11, "4+1" = 11, "5+kk" = 9, "5+1" = 9, "2+kk" = 10 }
+# Points per layout. Size and price decide; the layout only nudges.
+layouts = { "2+1" = 15, "3+kk" = 12, "3+1" = 13, "4+kk" = 11, "4+1" = 11, "5+kk" = 9, "5+1" = 9, "2+kk" = 10, "1+1" = 8, "1+kk" = 6 }
+# Any other layout (atypical, 6+, not stated) is kept and gets this. Remove the line to skip them instead.
+other_layout_points = 6
 
 [location]
 # Parts of Brno you were recommended. Matching is accent-insensitive.
@@ -49,6 +61,16 @@ distance_points = [[2.0, 10], [3.5, 6], [6.0, 2]]   # [up to km, points]
 centre_points = 6
 centre_zero_km = 4.0
 
+[reputation]
+# Points taken off for an address with a poor reputation. The street or district is matched
+# against the advert's address line only. Sources: the city's social inclusion analysis
+# (2015 data), police crime figures by district (2019), a 2025 residents' safety survey and a
+# Masaryk University survey of the panel estates. A street name is a hint, not a verdict on
+# one house, and several of these streets are being renovated: edit the lists freely.
+worst = { points = 10, places = ["Cejl", "Bratislavská", "Francouzská", "Spolková", "Příční", "Stará", "Hvězdová", "Přadlácká", "Körnerova", "Soudní", "Vlhká", "Špitálka", "Plynárenská", "Stavební", "Podnásepní", "Skořepka", "Křenová"] }
+poor = { points = 6, places = ["Dornych", "Zvonařka", "Plotní", "Masná", "Koželužská", "Mlýnská", "Přízova", "Štěpánská", "Cyrilská", "Rumiště", "Konopná", "Rosická", "Vranovská", "Mostecká", "Dukelská třída", "Hálkova", "Nováčkova", "Dačického", "Rotalova", "Lieberzeitova", "Jana Svobody", "Krokova", "Kuldova", "Životského"] }
+estates = { points = 4, places = ["Bohunice", "Starý Lískovec", "Slatina"] }
+
 [extras]
 outdoor = 8      # balcony, loggia or terrace
 garden = 14      # replaces the outdoor points when there is a garden
@@ -59,6 +81,10 @@ part_furnished = 3
 # true = agency listings are dropped completely.
 # false = kept on the page, scored lower, never sent to WhatsApp.
 exclude_agencies = false
+# You do not want a flat under the roof (sloped ceilings). Points off when the advert says so,
+# and a few when it only says top floor, which is often, but not always, under the roof.
+under_roof = 10
+top_floor = 3
 
 [freshness]
 # Newer adverts get extra points: all of them up to full_until_days on offer,

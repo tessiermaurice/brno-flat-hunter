@@ -21,7 +21,7 @@ def _n(x):
 
 def fmt_item(it, rank=None):
     outdoor = " · garden" if it.get("garden") else (" · balcony" if it.get("outdoor") else "")
-    est = " (fees estimated)" if it.get("fees_estimated") else ""
+    est = "" if not it.get("fees_estimated") else " (energy estimated)" if it.get("fees_known") else " (fees estimated)"
     head = f"{rank}. " if rank else ""
     area = f"{it['area']:.0f}" if it.get("area") else "?"
     return (

@@ -51,6 +51,21 @@ def merge(state, fetched, ok_sources):
         lid = item["id"]
         seen.add(lid)
         old = db.get(lid)
+        if item.pop("dead", False):
+            # Its own page is gone although the site's search still lists it.
+            if old is None:
+                # Remembered, never shown and never announced, so it is not opened again on every scan.
+                item.update(first_seen=ts, last_seen=ts, misses=0, active=False, dead=True, price_history=[[ts, item["rent"]]])
+                db[lid] = item
+            else:
+                old.update(active=False, dead=True, last_seen=ts)
+            continue
+        checked = item.pop("checked", False)
+        if old is not None and old.get("dead"):
+            if not checked:
+                old["last_seen"] = ts
+                continue          # still in the search, not opened this time: it stays dead
+            old.pop("dead")       # opened and alive again
         if old is None:
             item.update(first_seen=ts, last_seen=ts, misses=0, active=True, price_history=[[ts, item["rent"]]])
             db[lid] = item

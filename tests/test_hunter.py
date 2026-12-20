@@ -10,7 +10,7 @@ sys.path.insert(0, ROOT)
 
 from hunter import store  # noqa: E402
 from hunter.score import alertable, evaluate, mark_duplicates, same_flat  # noqa: E402
-from hunter.text import looks_like_agency, outdoor_flags, parse_area, parse_fees, parse_layout  # noqa: E402
+from hunter.text import looks_like_agency, outdoor_flags, parse_area, parse_layout  # noqa: E402
 
 with open(os.path.join(ROOT, "config.toml"), "rb") as f:
     CFG = tomllib.load(f)
@@ -28,11 +28,6 @@ TODAY = date(2026, 12, 20)
 
 
 class TextTest(unittest.TestCase):
-    def test_fees(self):
-        self.assertEqual(parse_fees("+ poplatky 4 500 Kč"), (4500, True))
-        self.assertEqual(parse_fees("služby 2 500 Kč, zálohy na energie 1 500 Kč"), (4000, True))
-        self.assertEqual(parse_fees("cena včetně všech poplatků"), (0, True))
-        self.assertEqual(parse_fees("vratná kauce 40 000 Kč"), (None, False))
 
     def test_layout_area(self):
         self.assertEqual(parse_layout("Pronájem bytu 2+KK Brno"), "2+kk")
@@ -64,8 +59,21 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(it["total"], 20000 + 1500 + 40 * 60)
 
     def test_filters(self):
-        self.assertIsNotNone(flat(layout="1+kk")["reject"])
-        self.assertIsNotNone(flat(area=45)["reject"])
+        # The search is wide: any layout and small flats are kept; rooms and tiny ones are not.
+        self.assertIsNone(flat(layout="1+kk", area=30)["reject"])
+        self.assertIsNone(flat(layout=None, title="Pronájem bytu atypické 60 m²")["reject"])
+        self.assertIsNotNone(flat(layout=None, title="Pronájem pokoje 18 m²")["reject"])
+        self.assertIsNotNone(flat(area=20)["reject"])
+        self.assertIsNotNone(flat(title="Pár hledá")["reject"])
+        self.assertIsNone(flat(title="Majitel hledá nájemce, byt 2+kk")["reject"])
+        for room in ("Pronájem pokoje v bytě 3+1, Brno-Štýřice", "Plně zařízený pokoj v prostorném bytě 3+1", "Volný pokoj pod Petrovem",
+                     "Pokoj 20 m2 Brno", "Pronajmu pokoj", "Pronájem studentského pokoje v centru Brna"):
+            self.assertEqual(flat(title=room, layout="3+1")["reject"], "room in shared flat", room)
+        for ok in ("Pronájem bytu 3+1, 3 pokoje", "byt 2+kk s pokojem", "Pronájem jednopokojového bytu"):
+            self.assertIsNone(flat(title=ok)["reject"], ok)
+        self.assertIsNone(flat(title="Pronájem bytu 2+1, Brno")["reject"])
+        self.assertIsNotNone(flat(rent=5000)["reject"])
+        self.assertGreater(flat(layout="2+1")["score"], flat(layout="1+kk")["score"])
         self.assertIsNotNone(flat(city="Šlapanice")["reject"])
 
     def test_preferences_rank(self):
@@ -99,7 +107,7 @@ class ScoreTest(unittest.TestCase):
         named = flat(**nowhere, description="na ulici Haasova v Brně-Žabovřeskách")
         central = flat(**nowhere, title="Byt na Černých Polích")
         unknown = flat(**nowhere, description="pěkný byt")
-        self.assertIn(["area pick (from text)", 20, 20], [list(p) for p in named["score_parts"]])
+        self.assertIn(["area pick (from text)", 20, 20, "place"], [list(p) for p in named["score_parts"]])
         self.assertGreater(named["score"], central["score"])
         self.assertGreater(central["score"], unknown["score"])
 
@@ -220,7 +228,7 @@ class UlovdomovDeadAdvertTest(unittest.TestCase):
         old = {"published": "2023-05-23", "rent": 13900, "layout": "2+1", "area": 72}
         self.assertTrue(u._worth_checking(old, CFG, day))
         self.assertFalse(u._worth_checking({**old, "published": "2026-12-17"}, CFG, day))
-        self.assertFalse(u._worth_checking({**old, "area": 30}, CFG, day))
+        self.assertFalse(u._worth_checking({**old, "area": 20}, CFG, day))
 
 
 class FurnishingTest(unittest.TestCase):
@@ -266,8 +274,8 @@ class AuditFollowUpTest(unittest.TestCase):
         self.assertTrue(u.still_online(item, where=broken))
         self.assertFalse(u.still_online(item, where=lambda url: "https://livendo.cz/pronajem/byty/brno"))
         old = {"published": "2023-05-23", "rent": 13900, "layout": "2+1", "area": 72}
-        self.assertFalse(u._worth_checking({**old, "layout": "1+kk"}, CFG, date(2026, 12, 20)))
-        self.assertFalse(u._worth_checking({**old, "published": None}, CFG, date(2026, 12, 20)))
+        self.assertFalse(u._worth_checking({**old, "rent": 40000}, CFG, date(2026, 12, 20)))
+        self.assertTrue(u._worth_checking({**old, "published": None}, CFG, date(2026, 12, 20)))   # no date: checked, to be safe
 
     def test_a_good_detail_read_clears_an_earlier_failure(self):
         from hunter import store
@@ -279,5 +287,172 @@ class AuditFollowUpTest(unittest.TestCase):
         self.assertNotIn("detail_error", db["listings"]["bazos:1"])
 
 
+class IdnesTest(unittest.TestCase):
+    CARD = """"> <article><a href="https://reality.idnes.cz/detail/pronajem/byt/brno-u-leskavy/6b27dd41455b79a3f70bc519/" data-brand="PMRE s.r.o." class="c-products__link">
+      <img class="image-preloading" data-src="https://sta-reality2.1gr.cz/x.webp">
+      <h2 class="c-products__title"><span class="text-capitalize">pronájem</span> bytu 2+1 62 m²</h2>
+      <p class="c-products__info"> U Leskavy, Brno - Starý Lískovec </p>
+      <span class="pull-left badges__item badges__item--grey mt-7"> Balkon </span>
+      <p class="c-products__price"> <strong>14 490 Kč/měsíc</strong> </p></article>"""
+    PAGE = """<dl><dt>Užitná plocha</dt><dd>62 m<sup>2</sup></dd><dt>Vybavení</dt><dd>nezařízený</dd>
+      <dt>Podlaží</dt><dd>2. patro (3. NP)</dd><dt>Datum nastěhování</dt><dd>01.01.2027</dd><dt>Balkon</dt><dd>8 m<sup>2</sup></dd>
+      <dt>Poznámka k ceně</dt><dd>+ poplatky 3 500 Kč</dd></dl>
+      <div class="b-desc pt-10 mt-10"><p>Světlý byt.</p></div><script>map({"lat": 49.1636165, "lng": 16.5685750})</script>"""
+
+    def test_card(self):
+        from hunter.sources import idnes
+        c = idnes.parse_card(self.CARD)
+        self.assertEqual((c["id"], c["rent"], c["layout"], c["area"]), ("idnes:6b27dd41455b79a3f70bc519", 14490, "2+1", 62))
+        self.assertEqual(c["district"], "U Leskavy, Brno - Starý Lískovec")
+        self.assertFalse(c["private"])
+        self.assertTrue(c["outdoor"])
+        self.assertIsNone(idnes.parse_card("<div>an advertising tile</div>"))
+        self.assertTrue(idnes.parse_card(self.CARD.replace("PMRE s.r.o.", "soukromník"))["private"])   # the site's word for an owner
+        self.assertEqual(idnes.read_advert(self.PAGE.replace("2. patro (3. NP)", "přízemí (1. NP)"))["floor"], 0)
+        self.assertEqual(idnes.read_advert(self.PAGE.replace("Světlý byt.", "Nájemné: 19 500 Kč / měsíc"))["rent_in_text"], 19500)
+
+    def test_advert_page(self):
+        from hunter.sources import idnes
+        d = idnes.read_advert(self.PAGE)
+        self.assertEqual((d["furnished"], d["floor"], d["available_from"], d["area"]), ("no", 2, "2027-01-01", 62))
+        self.assertEqual((d["fees"], d["fees_known"]), (3500, True))
+        self.assertAlmostEqual(d["lat"], 49.1636165)
+        self.assertTrue(d["outdoor"])
+
+
+class ReputationTest(unittest.TestCase):
+    def test_listed_street_costs_points_and_says_why(self):
+        calm, rough = flat(district="Zábrdovice, Jugoslávská"), flat(district="Zábrdovice, Příční")
+        self.assertGreater(calm["score"], rough["score"])
+        self.assertIn(["Příční: poor reputation", -10, 0, "rep"], [list(p) for p in rough["score_parts"]])
+
+    def test_only_whole_names_match(self):
+        from hunter.score import reputation
+        self.assertIsNone(reputation({"district": "Staré Brno, Kopečná"}, CFG))          # not the street "Stará"
+        self.assertEqual(reputation({"district": "Cejl 45, Brno"}, CFG), ("Cejl", 10))
+        self.assertEqual(reputation({"district": "U Leskavy, Brno - Starý Lískovec"}, CFG), ("Starý Lískovec", 4))
+        self.assertIsNone(reputation({"district": "Brno 602 00"}, CFG))
+        self.assertIsNone(reputation({"district": "Stará osada, Brno"}, CFG))
+        self.assertEqual(reputation({"district": "Brno 602 00", "description": "Byt na ulici Příční, blízko centra"}, CFG), ("Příční", 10))
+        self.assertIsNone(reputation({"district": "Brno 602 00", "description": "Stará zástavba, příční vítr"}, CFG))
+
+
+class DeadAdvertStoreTest(unittest.TestCase):
+    def test_a_dead_advert_leaves_the_page_at_once_and_is_never_added(self):
+        from hunter import store
+        db = {"listings": {}, "runs": []}
+        store.merge(db, [{"id": "ulovdomov:1", "source": "ulovdomov", "rent": 15000}], {"ulovdomov"})
+        self.assertTrue(db["listings"]["ulovdomov:1"]["active"])
+        new = store.merge(db, [{"id": "ulovdomov:1", "source": "ulovdomov", "rent": 15000, "dead": True},
+                               {"id": "ulovdomov:2", "source": "ulovdomov", "rent": 15000, "dead": True}], {"ulovdomov"})
+        self.assertFalse(db["listings"]["ulovdomov:1"]["active"])
+        self.assertFalse(db["listings"]["ulovdomov:2"]["active"])   # remembered, so it is not opened on every scan
+        self.assertEqual(new, [])
+        # Not opened in the next scan: it stays dead. Opened and alive: it comes back.
+        store.merge(db, [{"id": "ulovdomov:1", "source": "ulovdomov", "rent": 15000}], {"ulovdomov"})
+        self.assertFalse(db["listings"]["ulovdomov:1"]["active"])
+        store.merge(db, [{"id": "ulovdomov:1", "source": "ulovdomov", "rent": 15000, "checked": True}], {"ulovdomov"})
+        self.assertTrue(db["listings"]["ulovdomov:1"]["active"])
+        self.assertNotIn("checked", db["listings"]["ulovdomov:1"])
+        self.assertNotIn("dead", db["listings"]["ulovdomov:1"])
+
+    def test_one_link_check_a_day_and_at_once_for_a_new_advert(self):
+        from hunter.sources import ulovdomov as u
+        self.assertEqual(u._slot(datetime(2026, 12, 20, 4, 7, tzinfo=timezone.utc)), 8)
+        self.assertEqual(len({u._slot(datetime(2026, 12, 20, h, m, tzinfo=timezone.utc)) for h in range(4, 22) for m in (7, 37)}), 36)
+        self.assertTrue(u.still_online({"id": "ulovdomov:442554", "url": "x"}, where=lambda url: "https://livendo.cz/i/442554/byt"))
+        self.assertFalse(u.still_online({"id": "ulovdomov:442554", "url": "x"}, where=lambda url: "https://livendo.cz/i/4425546/byt"))
+
+
+class ContactTest(unittest.TestCase):
+    def test_phone_and_email_from_site_and_text(self):
+        from hunter.text import contact
+        c = contact(name=" Jana Nová ", company="RK Dům", phones=["+420 602 111 222"], emails=["Jana@rk.cz"],
+                    text="Volejte 602111222 nebo 777 888 999, cena 15 000 Kč, plocha 123 456 789 m. Pište na byt@seznam.cz.")
+        self.assertEqual(c["name"], "Jana Nová")
+        self.assertEqual(c["phones"][:2], ["+420 602 111 222", "+420 777 888 999"])   # the repeat is dropped
+        self.assertEqual(c["emails"], ["jana@rk.cz", "byt@seznam.cz"])
+        self.assertIsNone(contact(text="Byt 2+1, 55 m2, nájem 15 000 Kč + 3 500 Kč."))
+        self.assertIsNone(contact(text="Číslo inzerátu 1234567890, PSČ 602 00"))
+
+
+class FlatCodeTest(unittest.TestCase):
+    def test_short_stable_and_unique(self):
+        from hunter.page import flat_code
+        a = flat_code("sreality:1005211724")
+        self.assertRegex(a, r"^S-[2-9A-HJ-NP-Z]{4}$")
+        self.assertEqual(a, flat_code("sreality:1005211724"))            # same on every copy of the page
+        taken = set()
+        codes = [flat_code(f"bazos:{n}", taken) for n in range(3000)]
+        self.assertEqual(len(set(codes)), 3000)                           # a clash gets one more character
+
+
+class RentedByRoomTest(unittest.TestCase):
+    def test_a_flat_let_room_by_room_is_not_a_flat_for_one_tenant(self):
+        from hunter.text import rented_by_room
+        for t in ("Výše nájemného: * Pokoj č. 1: 12 000 Kč + 2 000 Kč inkaso * Pokoj č. 2: 10 000 Kč",
+                  "Byt se pronajímá po pokojích.", "Cena za pokoj 8 500 Kč", "Hledáme spolubydlící do bytu 3+1",
+                  "Volný pokoj v bytě 4+1", "8 000 Kč/pokoj"):
+            self.assertTrue(rented_by_room(t), t)
+        for t in ("Byt 3+1, tři neprůchozí pokoje, každý pokoj má okno.", "Pokoj č. 1 má 18 m2, pokoj č. 2 má 14 m2.",
+                  "Pronájem bytu 2+1, obývací pokoj s balkonem, nájem 15 000 Kč", "Pronajmeme pokoje + kuchyň jako celek 3+1",
+                  "Byt pronajímáme jako celek, nikoliv pro účely spolubydlení.", "Dispozice se hodí pro pár i dva spolubydlící."):
+            self.assertFalse(rented_by_room(t), t)
+        self.assertEqual(flat(roommate=True, layout="5+1")["reject"], "room in shared flat")
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class BazosAddressTest(unittest.TestCase):
+    def test_the_street_and_neighbourhood_come_from_the_adverts_own_words(self):
+        from hunter.text import address_from_text
+        # bazos gives only "Brno 602 00"; the owner writes the address in the title or the text
+        self.assertEqual(address_from_text("Pronájem 2+1, ulice Merhautova, Černá Pole, 80 m2, balkon",
+                                           "Nabízíme k pronájmu slunný byt 2,5+ 1, Černá Pole, ulice Merhautova (u Dětské nemocnice)"),
+                         "Merhautova, Černá Pole")
+        self.assertEqual(address_from_text("Pronájem, byty/1+kk, 37 m2, Bratislavská 946/82, 60200 Brno, Zábrdovice"), "Bratislavská, Zábrdovice")
+        self.assertEqual(address_from_text("2+kk Brno-Bohunice, ul.Arménská, 50m2"), "Arménská, Bohunice")
+        self.assertEqual(address_from_text("Pokoj v Líšni"), "Líšeň")                              # any grammatical case
+        self.assertEqual(address_from_text("Byt je na ulici Podbělová. Byt má 2 pokoje."), "Podbělová")
+        self.assertIsNone(address_from_text("Krb s komínem, lesní park, výhled."))                 # "komín", "lesní" are words, not places
+        for text in ("Lesní park je hned za domem.", "Komín v obývacím pokoji je funkční.", "Sadová úprava kolem domu.",
+                     "Vybavení: Lednice 2/3 nová", "Kontakt: Jan Novák 12/2"):
+            self.assertIsNone(address_from_text(text), text)                                       # capitalised only because a sentence starts
+        self.assertEqual(address_from_text("Ulice Cejl. Nabízíme byt."), "Cejl")
+        self.assertIsNone(address_from_text("Pronájem bytu 1+kk v Brně"))
+
+    def test_the_pin_goes_on_the_street(self):
+        from hunter.text import street_spot
+        at = street_spot("Merhautova", near=(49.2034, 16.5986))        # bazos's postcode spot for 602 00
+        self.assertAlmostEqual(at[0], 49.2037, places=3)
+        self.assertIsNone(street_spot("Merhautova", near=(49.10, 16.40)))   # nowhere near: not trusted
+        self.assertAlmostEqual(street_spot("Nádražní")[0], 49.190, places=2)   # Brno's, by the main station, not another town's
+        self.assertAlmostEqual(street_spot("Masarykova")[0], 49.192, places=2)  # several towns have one: the one in Brno
+        self.assertIsNotNone(street_spot("Kpt. Jaroše"))                        # the map calls it "třída Kpt. Jaroše"
+        self.assertIsNone(street_spot("Ulice, která není"))
+
+
+class UnderTheRoofTest(unittest.TestCase):
+    def test_attic_and_top_floor(self):
+        from hunter.text import under_roof
+        self.assertEqual(under_roof("Podkrovní byt 2+kk se střešními okny"), "roof")
+        self.assertEqual(under_roof("Byt v mansardě, šikmé stropy"), "roof")
+        self.assertEqual(under_roof("cihlový, 6.patro/6 s výtahem"), "top")              # Příční: top floor only
+        self.assertEqual(under_roof("byt v posledním patře domu"), "top")
+        self.assertIsNone(under_roof("3. patro/6, výtah"))
+        self.assertIsNone(under_roof("Byt není podkrovní, 4.np/5"))
+        self.assertIsNone(under_roof("předposlední patro, 1/1 pokoj"))
+        for text in ("Byt není v podkroví.", "Mansarda není.", "Byt nemá šikmé stropy.", "bez šikmých stropů", "Nad bytem je ještě podkroví.",
+                     "Podkrovní prostory slouží jako sušárna.", "byt není v posledním patře", "4. patro ze 6, poslední patro má terasu", "Byt 1. patro/1"):
+            self.assertIsNone(under_roof(text), text)
+        self.assertEqual(under_roof("Podlaží: 5/5"), "top")
+
+    def test_points_off(self):
+        roof = flat(description="Podkrovní byt se šikmými stropy.")
+        top = flat(description="Byt ve 4.NP/4 s výtahem.")
+        plain = flat(description="Byt ve 2.NP/4 s výtahem.")
+        self.assertIn(("under the roof", -CFG["extras"]["under_roof"], 0, "roof"), [tuple(p) for p in roof["score_parts"]])
+        self.assertLess(roof["score"], top["score"])
+        self.assertLess(top["score"], plain["score"])

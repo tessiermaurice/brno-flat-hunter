@@ -11,16 +11,19 @@ import tomllib
 import traceback
 from datetime import datetime, timedelta, timezone
 
-from hunter import notify, page, store
+from hunter import fees, notify, page, store
 from hunter.score import alertable, evaluate, mark_duplicates
-from hunter.sources import bazos, bezrealitky, sreality, ulovdomov
+from hunter.sources import bazos, bezrealitky, flatio, idnes, sreality, svepomocne, ulovdomov
 
-SOURCES = {"bezrealitky": bezrealitky, "sreality": sreality, "ulovdomov": ulovdomov, "bazos": bazos}
+SOURCES = {"bezrealitky": bezrealitky, "sreality": sreality, "ulovdomov": ulovdomov, "bazos": bazos, "idnes": idnes,
+           "svepomocne": svepomocne, "flatio": flatio}
 
 
 def load_config():
     with open("config.toml", "rb") as f:
-        return tomllib.load(f)
+        cfg = tomllib.load(f)
+    fees.PEOPLE = int(cfg.get("household", {}).get("people", 2))   # fees charged by the person are worked out for this many
+    return cfg
 
 
 def evaluate_all(cfg, state):

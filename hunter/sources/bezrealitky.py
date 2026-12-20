@@ -9,15 +9,16 @@ import re
 from datetime import datetime, timezone
 
 from ..http import get_text
-from ..text import furnishing, outdoor_flags
+from .. import fees
+from ..text import rented_by_room, contact, furnishing, outdoor_flags
 
 LIST = (
     "https://www.bezrealitky.cz/vypis/nabidka-pronajem/byt/brno"
     "?priceTo={price_to}&surfaceFrom={area}&page={page}"
 )
-PAGES = 8
+PAGES = 25
 # Raise this when _details reads something new: stored adverts are then read again once.
-PARSER = 2
+PARSER = 5
 NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 LAYOUTS = {
     "DISP_2_KK": "2+kk", "DISP_2_1": "2+1", "DISP_3_KK": "3+kk", "DISP_3_1": "3+1",
@@ -80,8 +81,27 @@ def read_advert(ad):
     equipped = (ad.get("equipped") or "").upper()
     if equipped:
         out["furnished"] = "no" if equipped.startswith("NE") else "part" if equipped.startswith("CAST") else "yes"
+    # The site asks owners for service charges and energy charges apart, each with a note.
+    service, energy = ad.get("serviceCharges") or 0, ad.get("utilityCharges") or 0
+    notes = [n.strip() for n in (ad.get("utilityChargesNote"), ad.get("serviceChargesNote")) if n and n.strip()]
+    money = fees.read(about=notes, text=ad.get("description") or "", rent=ad.get("price") or None, stated=ad.get("charges") or None,
+                      stated_energy=True if energy > 1 else False if service > 1 else None)
+    # The list gave the site's own total. The advert's page says what that total covers, what the owner priced
+    # apart in a note, and what the text says when the fields were left empty.
+    if money["fees_known"]:
+        out.update(money)
+        if ad.get("charges") and service > 1:
+            # "300 Kč/osobu" beside the service charge: the owner filled in one person's share.
+            whole, size = fees.per_person(service, ad.get("serviceChargesNote"))
+            out["fees"], out["fees_people"] = money["fees"] + whole - service, size or money["fees_people"]
+    out["fees_note"] = " · ".join(notes) or None
     if ad.get("description"):
         out["description"] = ad["description"][:600]
+        # The site keeps owners' details behind its sign-in; only what the owner wrote in the text is read.
+        if rented_by_room(ad["description"]):
+            out["roommate"] = True
+        if c := contact(text=ad["description"]):
+            out["contact"] = c
     return out
 
 
