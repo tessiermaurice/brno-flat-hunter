@@ -3,6 +3,7 @@ import json
 import os
 from datetime import datetime
 
+from . import agency
 from .store import prague
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "index.html")
@@ -72,6 +73,10 @@ def build(state, out=OUT, tiles=True, photos=True, cfg=None, basemap=None, marks
     basemap: packed OpenStreetMap streets to draw in place of the tiles (see README).
     """
     rows = [{k: it.get(k) for k in KEEP} for it in state["listings"].values() if not it.get("reject") and not it.get("dead")]
+    for r in rows:   # what the agency takes once, in crowns: said by the site, by the advert, or the usual month's rent + VAT
+        item = state["listings"][r["id"]]
+        r["agency_fee"], r["agency_how"] = agency.fee(item)
+        r["agency_quote"] = item.get("agency_fee_quote") if r["agency_how"] in ("text", "none", "estimate") else None
     rows.sort(key=lambda r: (-r["active"], -r["score"]))
     taken = set()
     for r in sorted(rows, key=lambda r: r["first_seen"] or ""):

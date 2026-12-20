@@ -1,19 +1,22 @@
 """sreality.cz: the biggest Czech portal. Mostly agencies, some private owners."""
 
 from ..http import get_json
-from .. import fees
-from ..text import rented_by_room, contact, fold, furnishing, parse_area
+from .. import agency, fees
+from ..text import rented_by_room, contact, fold, furnishing, parse_area, parse_layout
 
 API = "https://www.sreality.cz/api/v1/estates"
 # category_sub_cb: 2=1+kk 3=1+1 16=atypical (rooms, 47, are left out) 4=2+kk 5=2+1 6=3+kk 7=3+1 8=4+kk 9=4+1 10=5+kk 11=5+1 12=6+
 SEARCH = (
-    API + "/search?category_main_cb=1&category_type_cb=2&locality_district_id=72"
-    "&category_sub_cb=2,3,4,5,6,7,8,9,10,11,12,16&price_to={price_to}&usable_area_from={area}"
+    API + "/search?category_main_cb={main}&category_type_cb=2&locality_district_id=72"
+    "&category_sub_cb={sub}&price_to={price_to}&usable_area_from={area}"
     "&sort=-date&lang=cs&limit=60&offset={offset}"
 )
+# Flats (category 1), and houses (category 2): 37=family house 39=villa 40=turnkey 54=multi-generation house.
+# Cottages (33 chata, 43 chalupa) are left out: weekend places, not homes.
+KINDS = [("flat", 1, "2,3,4,5,6,7,8,9,10,11,12,16"), ("house", 2, "37,39,40,54")]
 PAGES = 15
 # Raise this when the detail parsing changes: every stored advert is then read again once.
-PARSER = 6
+PARSER = 7
 
 
 def _detail_url(item):
@@ -22,19 +25,21 @@ def _detail_url(item):
     place = "-".join(
         x for x in [loc.get("city_seo_name"), loc.get("citypart_seo_name"), loc.get("street_seo_name")] if x
     ) or "brno"
-    return f"https://www.sreality.cz/detail/pronajem/byt/{layout}/{place}/{item['hash_id']}"
+    kind = "dum" if (item.get("category_main_cb") or {}).get("value") == 2 else "byt"
+    return f"https://www.sreality.cz/detail/pronajem/{kind}/{fold(layout).replace(' ', '-')}/{place}/{item['hash_id']}"
 
 
 def fetch(cfg, known_ids):
     out = []
-    for page in range(PAGES):
-        data = get_json(SEARCH.format(price_to=cfg["budget"]["hard_max"], area=cfg["flat"]["min_area"], offset=page * 60))
-        results = data.get("results") or []
-        for item in results:
-            out.append(_normalise(item, known_ids))
-        total = (data.get("pagination") or {}).get("total", 0)
-        if (page + 1) * 60 >= total or not results:
-            break
+    for kind, main, sub in KINDS:
+        for page in range(PAGES):
+            data = get_json(SEARCH.format(main=main, sub=sub, price_to=cfg["budget"]["hard_max"], area=cfg["flat"]["min_area"], offset=page * 60))
+            results = data.get("results") or []
+            for item in results:
+                out.append(dict(_normalise(item, known_ids), kind=kind))
+            total = (data.get("pagination") or {}).get("total", 0)
+            if (page + 1) * 60 >= total or not results:
+                break
     return out
 
 
@@ -50,7 +55,9 @@ def _normalise(item, known_ids):
         "title": item.get("advert_name"),
         "rent": int(item.get("price_czk") or 0),
         "area": parse_area(item.get("advert_name")),
-        "layout": (item.get("category_sub_cb") or {}).get("name"),
+        # A flat's category is its layout ("2+kk"); a house's is its type ("Rodinný"): its layout is in the words, if at all.
+        "layout": (item.get("category_sub_cb") or {}).get("name") if (item.get("category_main_cb") or {}).get("value", 1) == 1
+        else parse_layout(item.get("advert_name")),
         "district": ", ".join(x for x in [loc.get("citypart"), loc.get("quarter"), loc.get("street")] if x),
         "lat": loc.get("gps_lat"),
         "lon": loc.get("gps_lon"),
@@ -79,6 +86,8 @@ def _details(hash_id):
         "area": d.get("usable_area") or None,
         **fees.read(notes=notes, text=desc, rent=int(d.get("price_czk") or 0) or None),
         "fees_note": " · ".join(n for n in notes if n) or None,
+        # The site's own commission fields, else the advert's words ("provize 1 nájem + DPH")
+        **agency.read("\n".join([*notes, desc]), stated=d.get("commission") or None, none=d.get("tenant_not_pay_commission") is True),
         "outdoor": bool(d.get("balcony") or d.get("loggia") or d.get("terrace")),
         "garden": bool(d.get("garden_area")),
         # The site has its own field (Ano / Ne / Částečně); the advert's words are the fallback.

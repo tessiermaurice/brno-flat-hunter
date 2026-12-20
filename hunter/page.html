@@ -353,7 +353,7 @@ const km = r => { if (!r.lat || !r.lon) return null;
   const R = 6371, p = Math.PI / 180, a = Math.sin((r.lat - OPT.center[0]) * p / 2) ** 2 +
     Math.cos(r.lat * p) * Math.cos(OPT.center[0] * p) * Math.sin((r.lon - OPT.center[1]) * p / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(a)); };
-const title = r => `${r.layout || (r.kind === "house" ? "House" : "Flat")} · ${r.area ? Math.round(r.area) : "?"} m² · ${r.district || "Brno"}`;
+const title = r => `${r.kind === "house" ? "House" + (r.layout ? " " + r.layout : "") : r.layout || "Flat"} · ${r.area ? Math.round(r.area) : "?"} m² · ${r.district || "Brno"}`;
 const onOffer = r => { const d = days(r); if (d === null) return "date unknown";
   const txt = (d === 0 ? "today" : d + (d === 1 ? " day" : " days") + (r.listed_known ? "" : " or more")) + (d === 0 ? "" : " on offer");
   return d > 30 ? `<span class="old">${txt}</span>` : txt; };
@@ -551,11 +551,12 @@ function hover(id){
 function chips(r){
   // Warnings first: on a narrow card the labels at the end drop out of sight.
   return [
+    r.kind === "house" ? '<span class="chip" title="A house, not a flat">house</span>' : "",
     (r.score_parts || []).some(p => p[0] === "under the roof") ? '<span class="chip rk" title="The advert says the flat is under the roof">under the roof</span>'
       : (r.score_parts || []).some(p => p[3] === "roof") ? '<span class="chip rk" title="Top floor: often under the roof. Check the photos.">top floor</span>' : "",
     isNew(r) ? '<span class="chip new">new</span>' : "",
     r.area && perM2(r) <= CHEAP ? '<span class="chip new">low price per m²</span>' : "",
-    r.private === false ? '<span class="chip rk" title="Let through an agency, which usually charges a commission">agency</span>' : "",
+    viaAgency(r) ? `<span class="chip rk" title="${esc(feeWords(r))}">${feeChip(r)}</span>` : "",
     r.fees_guess && r.fees_known ? '<span class="chip rk" title="The advert leaves energy out of its fees. The price holds an estimate for it.">energy on top</span>'
       : r.fees_estimated ? '<span class="chip rk" title="The advert gives no fees. The price holds an estimate.">fees not stated</span>' : "",
     r.furnished === "no" ? '<span class="chip new">unfurnished</span>' : r.furnished === "part" ? '<span class="chip">partly furnished</span>' : r.furnished === "yes" ? '<span class="chip rk">furnished</span>' : "",
@@ -586,7 +587,7 @@ function tableRow(r){
     <td><button type="button" class="code" title="Copy this flat's ID and link">${esc(r.code)}</button></td>
     <td class="num"><span class="sc" style="${tone(r.s)}">${r.s}</span></td><td>${esc(r.layout || "")}</td><td class="num">${r.area ? Math.round(r.area) : ""}</td>
     <td class="num"><b>${about(r)}${n(r.total)}</b></td><td class="num">${r.area ? n(perM2(r)) : ""}</td><td class="where">${esc(r.district || "Brno")}</td>
-    <td>${FURN[r.furnished] || ""}</td><td>${r.garden ? "garden" : r.outdoor ? "balcony" : ""}</td><td>${r.private === false ? "agency" : "owner"}</td>
+    <td>${FURN[r.furnished] || ""}</td><td>${r.garden ? "garden" : r.outdoor ? "balcony" : ""}</td><td>${viaAgency(r) ? feeChip(r) : "owner"}</td>
     <td class="num">${d === null ? "" : d > 30 ? `<span class="old">${d} d</span>` : d + " d"}${d !== null && !r.listed_known ? "+" : ""}</td><td>${esc(SITE(r))}</td></tr>`;
 }
 
@@ -605,7 +606,7 @@ function facts(r){
     ["Free from", !from ? "" : /^\d{4}-\d{2}-\d{2}/.test(from) && from.slice(0, 10) <= today ? "now" : fmtDate(from)],
     ["Advert", d === null ? "date unknown" : (r.listed_known ? "published " : "first seen ") + fmtDate(r.listed)],
     ["On offer", d === null ? "" : d === 0 ? "since today" : d + (d === 1 ? " day" : " days") + (r.listed_known ? "" : " or more")],
-    ["Landlord", r.private === false ? "agency" : "private owner"], ["To the centre", k == null ? "not on the map" : k.toFixed(1) + " km" + (r.approx === "street" ? " (the street; the house is not given)" : r.approx ? " (rough position)" : "")]];
+    ["Landlord", viaAgency(r) ? "agency" : "private owner"], ["To the centre", k == null ? "not on the map" : k.toFixed(1) + " km" + (r.approx === "street" ? " (the street; the house is not given)" : r.approx ? " (rough position)" : "")]];
   return `<div class="facts">${F.filter(f => f[1]).map(f => `<div><small>${f[0]}</small>${esc(f[1])}</div>`).join("")}</div>`;
 }
 // What the monthly price is made of. Every advert's wording is read for what comes on top of the rent;
@@ -634,6 +635,28 @@ function cost(r){
     else if (r.fees > 0) notes.push(["ask", "The advert does not say whether electricity and gas are in these fees. Ask before you count on this price."]);
   }
   return {rows, notes, adds: rows.reduce((a, p) => a + p[1], 0) === r.total};
+}
+// The agency's fee, paid once: as the site states it, as the advert words it, or the usual month's rent + VAT.
+const viaAgency = r => r.private === false;   // the scoring marks an advert that names a fee as an agency one
+function feeChip(r){
+  if (r.agency_how === "none") return "agency, no fee";
+  if (r.agency_fee == null) return "agency";
+  return "agency " + (r.agency_how === "estimate" ? "≈ " : "") + n(r.agency_fee) + " Kč";
+}
+function feeWords(r){
+  const f = n(r.agency_fee) + " Kč";
+  return {none: "Let through an agency, but the advert says you pay it no fee.",
+    site: `The agency's fee, once, as ${SITE(r)} states it: ${f}.`,
+    text: `The agency's fee, once, as the advert words it: ${f}.`,
+    estimate: `The advert does not say what the agency charges. Agencies usually take one month's rent plus 21 % VAT: about ${f}.`}[r.agency_how]
+    || "Let through an agency. Its fee is not known.";
+}
+function oneOff(r){
+  if (!viaAgency(r)) return "";
+  return `<section><h3>Once, when you move in</h3>
+    ${r.agency_fee ? `<div class="cost"><span>Agency fee${r.agency_how === "estimate" ? '<i class="est">estimate</i>' : ""}</span><span>${r.agency_how === "estimate" ? "about " : ""}${n(r.agency_fee)} Kč</span></div>` : ""}
+    <div class="why"><p class="${r.agency_how === "estimate" ? "ask" : r.agency_how ? "ok" : "warn"}">${esc(feeWords(r))}</p></div>
+    ${r.agency_quote ? `<div class="said"><span>The advert's own words:</span><div><q lang="cs">${esc(r.agency_quote)}</q></div></div>` : ""}</section>`;
 }
 function money(r){
   const c = cost(r), said = [[r.fees_note, "price note on " + SITE(r)], [r.fees_quote, "in the advert's text"]].filter(q => q[0]);
@@ -670,6 +693,7 @@ function renderDetail(){
         ${st4.map(([k, l]) => `<button type="button" class="btn ${m.s === k ? "on" : ""}" data-s="${k}">${l}</button>`).join("")}</div>
       <div class="actions"><button type="button" class="code" title="Copy this flat's ID and link">${esc(r.code)}</button><button type="button" class="link" data-a="share">Copy to send to someone</button></div>
       ${money(r)}
+      ${oneOff(r)}
       <section><h3>The flat</h3>${facts(r)}<div class="chips">${chips(r)}${(r.also_on || []).map(a => `<a class="chip" href="${esc(a.url)}" target="_blank" rel="noopener">also on ${esc(OPT.sites[a.source] || a.source)} ↗</a>`).join("")}</div></section>
       <section><h3>Why this score</h3>${bars(r)}</section>
       ${contactBlock(r)}
@@ -873,9 +897,9 @@ addEventListener("keydown", e => {
 addEventListener("claude:export", e => e.detail.setRows("#list", rowsNow().map((r, i) => ({
   "Rank": String(i + 1), "ID": r.code, "Score": String(r.s), "Flat": `${r.layout || "?"}, ${r.area ? Math.round(r.area) : "?"} m²`, "Where": r.district || "Brno",
   "All in per month": (r.fees_estimated ? "about " : "") + n(r.total) + " Kč", "Rent": n(r.rent) + " Kč",
-  "Fees stated": r.fees_known && r.fees != null ? n(r.fees) + " Kč" : "", "Estimate added": r.fees_estimated ? n(r.fees_known ? r.fees_guess : r.total - r.rent) + " Kč" : "", "All in per m²": r.area ? n(perM2(r)) + " Kč" : "",
+  "Fees stated": r.fees_known && r.fees != null ? n(r.fees) + " Kč" : "", "Agency fee": r.agency_fee ? (r.agency_how === "estimate" ? "about " : "") + n(r.agency_fee) + " Kč" : r.agency_how === "none" ? "none" : "", "Estimate added": r.fees_estimated ? n(r.fees_known ? r.fees_guess : r.total - r.rent) + " Kč" : "", "All in per m²": r.area ? n(perM2(r)) + " Kč" : "",
   "Published": r.listed ? (r.listed_known ? "" : "first seen ") + r.listed : "", "Days on offer": days(r) === null ? "" : String(days(r)) + (r.listed_known ? "" : "+"),
-  "Furniture": FURN[r.furnished] || "not stated", "Agency": r.private === false ? "yes" : "no", "Outdoor": r.garden ? "garden" : r.outdoor ? "balcony" : "",
+  "Furniture": FURN[r.furnished] || "not stated", "Agency": viaAgency(r) ? "yes" : "no", "Outdoor": r.garden ? "garden" : r.outdoor ? "balcony" : "",
   "Contact": [(r.contact || {}).name, ...((r.contact || {}).phones || []), ...((r.contact || {}).emails || [])].filter(Boolean).join(", "),
   "Status": statusOf(r) || "", "Notes": (marks[r.id] || {}).note || "", "Site": SITE(r), "Link": r.url,
   "Points": (r.score_parts || []).map(p => p[0] + " " + p[1] + (p[2] ? "/" + p[2] : "")).join(", ")

@@ -53,6 +53,12 @@ def reject_reason(item, cfg):
     # A wanted advert ("Pár hledá byt"), not a landlord looking for a tenant ("hledám nájemníka").
     if re.search(r"\bhled(a|am|ame|aji)\b|\bshani(m|me)\b|\bpoptav", title) and not re.search(r"najem(ni|ce)|pronaj|nabiz|podnajem", title):
         return "someone looking for a flat"
+    # Or said in the text under a plain title ("Dlouhodobý pronájem": "sháníme dlouhodobý pronájem domu nebo chalupy").
+    # First person only: "Hledáte k pronájmu byt?" is a landlord talking to you.
+    first = re.split(r"[.!?\n]", fold(item.get("description"))[:300])[:2]
+    if any(re.search(r"\b(?:hledam\w*|hledame|hledaji|shan[iy]m\w*|poptavam\w*)\b[^.?]{0,80}\b(?:pronaj\w*|najem|podnajem)\w*\s+(?:\w+\s+){0,2}(?:domu|domek|bytu|byt|chalup\w*)\b", s)
+           and not re.search(r"najemni(?:k|c)\w*|najemc\w*|zajemc\w*", s) for s in first):
+        return "someone looking for a flat"
     if "other_layout_points" not in cfg["flat"] and item.get("layout") not in cfg["flat"]["layouts"]:
         return f"layout {item.get('layout') or '?'}"   # only when the config lists the layouts it wants
     # A room, whatever layout the text mentions ("pokoj v bytě 3+1"). "Byt s pokojem" and "3 pokoje" are flats.
@@ -204,6 +210,10 @@ def set_age(item, today=None):
 
 def evaluate(item, cfg, today=None):
     set_age(item, today)
+    # An advert that itself says a fee is due ("Provize RK: 1 nájem", "Provize: Ano") is let through an agency,
+    # whatever the site's own owner flag says: no owner points, no owner-only alert, hidden with the agencies.
+    if item.get("agency_fee_said") and not item.get("agency_fee_none") and item.get("private") is not False:
+        item["private"] = False
     item["total"], guess = total_cost(item, cfg)
     item["fees_estimated"], item["fees_guess"] = bool(guess), guess
     item["reject"] = reject_reason(item, cfg)
@@ -290,7 +300,8 @@ def mark_duplicates(listings):
     for it in listings:
         if it.get("reject") or not it.get("active") or not it.get("area"):
             continue
-        groups.setdefault((it["layout"], it["rent"]), []).append(it)
+        # A house often states its layout on one site and not on another: houses are matched by rent and place alone.
+        groups.setdefault(("house" if it.get("kind") == "house" else it["layout"], it["rent"]), []).append(it)
     for candidates in groups.values():
         # Link every pair that is the same flat, then treat each linked set as one.
         sets = []
