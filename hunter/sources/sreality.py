@@ -1,19 +1,19 @@
 """sreality.cz: the biggest Czech portal. Mostly agencies, some private owners."""
 
 from ..http import get_json
-from ..text import fold, furnishing
-from ..text import parse_area, parse_fees
+from .. import fees
+from ..text import rented_by_room, contact, fold, furnishing, parse_area
 
 API = "https://www.sreality.cz/api/v1/estates"
-# category_sub_cb: 4=2+kk 5=2+1 6=3+kk 7=3+1 8=4+kk 9=4+1 10=5+kk 11=5+1 12=6+
+# category_sub_cb: 2=1+kk 3=1+1 16=atypical (rooms, 47, are left out) 4=2+kk 5=2+1 6=3+kk 7=3+1 8=4+kk 9=4+1 10=5+kk 11=5+1 12=6+
 SEARCH = (
     API + "/search?category_main_cb=1&category_type_cb=2&locality_district_id=72"
-    "&category_sub_cb=4,5,6,7,8,9,10,11,12&price_to={price_to}&usable_area_from={area}"
+    "&category_sub_cb=2,3,4,5,6,7,8,9,10,11,12,16&price_to={price_to}&usable_area_from={area}"
     "&sort=-date&lang=cs&limit=60&offset={offset}"
 )
-PAGES = 6
+PAGES = 15
 # Raise this when the detail parsing changes: every stored advert is then read again once.
-PARSER = 3
+PARSER = 6
 
 
 def _detail_url(item):
@@ -70,16 +70,15 @@ def _details(hash_id):
         d = get_json(f"{API}/{hash_id}").get("result") or {}
     except Exception as e:  # one broken listing must not stop the run
         return {"detail_error": str(e)}
-    note = " ".join(str(d.get(k) or "") for k in ("price_note", "cost_of_living"))
+    # Two fields say what comes on top of the rent: the price note ("+ zálohy na služby 1000 Kč a přepis
+    # elektřiny a plynu na nájemce") and the monthly living costs ("3 500 Kč"). They are read apart,
+    # because the second often just repeats the first.
+    notes = [str(d.get(k) or "").strip() for k in ("price_note", "cost_of_living")]
     desc = d.get("advert_description") or ""
-    fees, known = parse_fees(note)
-    if not known:
-        fees, known = parse_fees(desc)
     return {
         "area": d.get("usable_area") or None,
-        "fees": fees,
-        "fees_known": known,
-        "fees_note": note.strip() or None,
+        **fees.read(notes=notes, text=desc, rent=int(d.get("price_czk") or 0) or None),
+        "fees_note": " · ".join(n for n in notes if n) or None,
         "outdoor": bool(d.get("balcony") or d.get("loggia") or d.get("terrace")),
         "garden": bool(d.get("garden_area")),
         # The site has its own field (Ano / Ne / Částečně); the advert's words are the fallback.
@@ -90,4 +89,13 @@ def _details(hash_id):
         "published": d.get("since") or None,
         "parser": PARSER,
         "description": desc[:600],
+        "contact": _contact(d, desc),
+        "roommate": rented_by_room(desc) or None,   # read from the whole text, before it is shortened
     }
+
+
+def _contact(d, desc):
+    """The broker the advert names (the site shows this to every visitor)."""
+    user, premise = d.get("user") or {}, d.get("premise") or {}
+    return contact(name=user.get("user_name"), company=premise.get("name"),
+                   phones=[p.get("phone") for p in user.get("user_phones") or []], emails=[user.get("user_email")], text=desc)
