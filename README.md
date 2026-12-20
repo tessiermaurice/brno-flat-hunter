@@ -3,9 +3,11 @@
 Checks bezrealitky.cz, sreality.cz, ulovdomov.cz and reality.bazos.cz every 30 minutes for
 flats to rent in Brno, scores each one against `config.toml`, and:
 
-- sends a **morning digest** (07:00 Prague) of the best new ones,
+- sends a **morning digest** (from 07:00 Prague) of the best new ones,
 - sends an **instant message** when an exceptional flat appears (good ones go in hours),
-- keeps a **ranking page** (`docs/index.html`) where you shortlist, mark "contacted" and keep notes.
+- keeps a **search page** (`docs/index.html`): every flat as a pin on a map next to the ranked list,
+  with filters (price range, size range, layout, furniture, agency, balcony, days on offer), a shortlist,
+  "contacted" marks and notes. Each flat shows where it won points (+) and where it lost them (−).
 
 It runs for free on GitHub Actions. Nothing has to stay on at home.
 
@@ -14,17 +16,41 @@ It runs for free on GitHub Actions. Nothing has to stay on at home.
 | Part | Points |
 |---|---|
 | Size (matters most) | 5 at 50 m², up to 35 at 100 m²+ |
-| Total price (rent + fees + energy) | 16 to 20 anywhere in budget (cheaper only nudges it); 14 down to 4 between 25 000 and 28 000 |
+| Total price (rent + fees + energy) | 32 up to 17 000, sliding to 20 at 25 000; one crown over 25 000 it drops to 6, and to 0 at 28 000 |
 | Layout | 2+1: 15, 3+1: 13, 3+kk: 12, 4+: 11, 2+kk: 10 |
 | Location | Zábrdovice / Veveří / Stránice / Žabovřesky: 20, other central parts: 12, otherwise by distance |
 | Outdoor | balcony/loggia/terrace: 8, garden: 14 |
 | No agency | 8 |
+| Unfurnished | 6, partly furnished: 3, furnished or not stated: 0 |
+| Close to the centre | 6 on náměstí Svobody, falling to 0 at 4 km |
+| Fresh advert | 8 up to 3 days on offer, falling to 0 at 30 days |
+
+The points are added up and shown as a share of the most a flat could get, so the score is 0 to 100.
+
+**Days on offer** count from the day the site says the advert was published. All four sites give
+that date (bazos moves it when the owner renews the advert; for bezrealitky the hunter opens each new
+advert once to read it). If a date is ever missing, the count starts on the day the hunter first saw
+the advert and the page says "first seen ... or more". A flat posted on several sites counts from its
+earliest advert.
+
+**Furniture** comes from the site's own field on sreality and bezrealitky, and from the wording of
+the advert on ulovdomov and bazos ("not stated" when the text does not say).
+
+**Dead adverts**: ulovdomov's search keeps handing out adverts that were taken down long ago. One
+older than 30 days is only kept when its own page still opens.
 
 Out completely: total over 28 000, under 50 m², 1+kk/1+1, outside Brno.
 Between 25 000 and 28 000 a flat is only messaged if it scores 75+.
-Agencies are kept on the page (scored lower, toggle "show agencies") but never messaged.
+Agencies are kept on the page (scored lower, tick "Include agencies") but never messaged.
+The same flat on several sites is shown once: same layout, same rent, about the same size and the
+same place (within 750 m on the map, or the street named in the text for bazos, which has no map position).
+bazos flats have no pin on the map; they are in the list, marked "not on the map".
 When a listing does not say what the fees are, they are estimated at 1 500 + 40 Kč per m²
-and marked "fees estimated". Hover a score on the page to see where the points came from.
+and marked "fees estimated".
+
+**Your own places**: `[page] marks` in `config.toml` puts a red dot on the map (a workplace, a school).
+
+**Colours**: pins and scores run from green (best) through pale blue to white (lowest).
 
 Change any of this in `config.toml`.
 
@@ -57,8 +83,14 @@ Change any of this in `config.toml`.
 3. **Start**: Actions → hunt → Run workflow (`scan`). The first scan takes about 15 minutes because
    it reads every listing once; later scans only read new ones. Run `digest` to test your messages.
 
+**When things arrive**: scans are asked for twice an hour (at :07 and :37), but GitHub starts
+scheduled jobs late and skips some when it is busy, so expect gaps. The morning digest is therefore
+not tied to one job: the first scan at or after 07:00 Prague time sends it, once a day
+(`digest_hour` in `config.toml`). If a message cannot be sent, the scan is still saved, the job goes
+red, and an instant alert is tried again on the next scan.
+
 **GitHub minutes**: unlimited on a public repo. A private repo gets 2 000 free minutes a month,
-which every-30-minutes scanning uses up; there, change `*/30` to `0` in
+which twice-an-hour scanning uses up; there, change `7,37` to `7` in
 `.github/workflows/hunt.yml` to scan hourly.
 
 Shortlist marks and notes on the page are saved in your browser (localStorage), so use the
@@ -67,8 +99,9 @@ same browser/phone to follow up.
 ## Run it on your own computer
 
 ```bash
-python run.py scan     # fetch + score + rebuild the page
-python run.py digest   # send the summary (prints it if no channel is set)
+python run.py scan     # fetch + score + rebuild the page (+ the day's summary if it is due)
+python run.py digest   # send the summary now (prints it if no channel is set)
+python run.py page     # rescore and rebuild the page from stored data
 python -m unittest discover -s tests
 ```
 

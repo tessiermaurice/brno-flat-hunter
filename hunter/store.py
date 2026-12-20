@@ -1,7 +1,7 @@
 import json
 import os
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 PATH = os.path.join(os.path.dirname(__file__), "..", "data", "listings.json")
 # A listing missing from this many runs in a row is treated as taken.
@@ -10,6 +10,15 @@ GONE_AFTER_MISSES = 3
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def prague(dt):
+    """A UTC time as Prague wall-clock time. Done by hand because Windows has no time zone database."""
+    def last_sunday(month):
+        d = datetime(dt.year, month, 31, 1, tzinfo=timezone.utc)
+        return d - timedelta(days=(d.weekday() + 1) % 7)
+    summer = last_sunday(3) <= dt < last_sunday(10)
+    return dt.astimezone(timezone(timedelta(hours=2 if summer else 1)))
 
 
 def load(path=PATH):

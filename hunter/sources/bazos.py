@@ -4,12 +4,14 @@ import html as htmllib
 import re
 
 from ..http import get_text
-from ..text import looks_like_agency, outdoor_flags, parse_area, parse_fees, parse_layout
+from ..text import furnishing, looks_like_agency, outdoor_flags, parse_area, parse_fees, parse_layout
 
 BASE = "https://reality.bazos.cz"
 # 602 00 = Brno centre, 5 km around it.
 LIST = BASE + "/pronajmu/byt/{offset}?hlokalita=60200&humkreis=5&cenado={price_to}&order="
 PAGES = 6
+# Raise this when the detail parsing changes: every stored advert is then read again once.
+PARSER = 2
 CARD = re.compile(r'<div class="inzeraty inzeratyflex">(.*?)<div class="inzeratyakce">', re.S)
 
 
@@ -29,8 +31,12 @@ def fetch(cfg, known_ids):
             item = _parse_card(c)
             if item and item["id"] not in known_ids:
                 details = _details(item["url"])
-                if item["layout"]:
-                    details.pop("layout", None)
+                # What the advert's own title says beats a number found further down the text.
+                for key in ("layout", "area"):
+                    if item[key]:
+                        details.pop(key, None)
+                if "detail_error" not in details:
+                    details["parser"] = PARSER
                 item.update(details, detail_keys=sorted(details))
             if item:
                 out.append(item)
@@ -47,6 +53,8 @@ def _parse_card(c):
     rent = int(re.sub(r"\D", "", price_txt) or 0)
     lok = _clean((re.search(r'<div class="inzeratylok">(.*?)</div>', c, re.S) or [None, ""])[1])
     img = re.search(r'<img src="([^"]+)"', c)
+    # "[20.12. 2026]" next to the title. Bazos moves this date when the owner renews the advert.
+    d = re.search(r"\[(\d{1,2})\.(\d{1,2})\.\s*(\d{4})\]", c)
     text = f"{title} {popis}"
     outdoor, garden = outdoor_flags(text)
     fees, known = parse_fees(text)
@@ -66,6 +74,7 @@ def _parse_card(c):
         "garden": garden,
         "description": popis[:600],
         "image": img.group(1) if img else None,
+        "published": f"{d.group(3)}-{int(d.group(2)):02d}-{int(d.group(1)):02d}" if d else None,
     }
 
 
@@ -80,6 +89,7 @@ def _details(url):
     outdoor, garden = outdoor_flags(body)
     fees, known = parse_fees(body)
     extra = {
+        "furnished": furnishing(body),   # from the whole text, before it is shortened for storage
         "description": body[:600],
         "outdoor": outdoor,
         "garden": garden,
