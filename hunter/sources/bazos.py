@@ -20,7 +20,7 @@ def _clean(s):
 
 
 def fetch(cfg, known_ids):
-    out = []
+    out, seen = [], set()
     for page in range(PAGES):
         offset = f"{page * 20}/" if page else ""
         html = get_text(LIST.format(offset=offset, price_to=cfg["budget"]["hard_max"]))
@@ -29,6 +29,10 @@ def fetch(cfg, known_ids):
             break
         for c in cards:
             item = _parse_card(c)
+            if item and item["id"] in seen:
+                continue   # bazos repeats promoted adverts on every page: read each one once
+            if item:
+                seen.add(item["id"])
             if item and item["id"] not in known_ids:
                 details = _details(item["url"])
                 # What the advert's own title says beats a number found further down the text.
