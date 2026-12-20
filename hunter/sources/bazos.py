@@ -5,16 +5,16 @@ import re
 import urllib.error
 
 from ..http import get_text
-from .. import fees
+from .. import agency, fees
 from ..text import NEIGHBOURHOODS, address_from_text, street_spot, rented_by_room, contact, furnishing, looks_like_agency, outdoor_flags, parse_area, parse_layout
 
 BASE = "https://reality.bazos.cz"
 # 602 00 = Brno centre, 5 km around it.
-# Flats to rent and sublets, within 10 km of the centre (places outside the city are dropped when scoring).
-LISTS = [BASE + "/pronajmu/" + kind + "/{offset}?hlokalita=60200&humkreis=10&cenado={price_to}&order=" for kind in ("byt", "podnajem")]
+# Flats to rent, sublets and houses, within 10 km of the centre (places outside the city are dropped when scoring).
+LISTS = [BASE + "/pronajmu/" + kind + "/{offset}?hlokalita=60200&humkreis=10&cenado={price_to}&order=" for kind in ("byt", "podnajem", "dum")]
 PAGES = 12
 # Raise this when the detail parsing changes: every stored advert is then read again once.
-PARSER = 8
+PARSER = 9
 CARD = re.compile(r'<div class="inzeraty inzeratyflex">(.*?)<div class="inzeratyakce">', re.S)
 
 
@@ -45,6 +45,8 @@ def fetch(cfg, known_ids):
             continue
         for c in cards:
             item = _parse_card(c)
+            if item:
+                item["kind"] = "house" if "/dum/" in url else "flat"
             if item and item["id"] in seen:
                 continue   # bazos repeats promoted adverts on every page: read each one once
             if item:
@@ -110,6 +112,7 @@ def _details(url, title="", rent=None):
     where = address_from_text(title, body)
     extra = {
         **fees.read(text=f"{title}. {body}", rent=rent or None),   # the whole advert, not the few lines the list shows
+        **agency.read(f"{title}. {body}"),
         "furnished": furnishing(body),   # from the whole text, before it is shortened for storage
         "description": body[:600],
         **({"district": where} if where else {}),

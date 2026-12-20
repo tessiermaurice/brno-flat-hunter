@@ -456,3 +456,62 @@ class UnderTheRoofTest(unittest.TestCase):
         self.assertIn(("under the roof", -CFG["extras"]["under_roof"], 0, "roof"), [tuple(p) for p in roof["score_parts"]])
         self.assertLess(roof["score"], top["score"])
         self.assertLess(top["score"], plain["score"])
+
+
+class HouseTest(unittest.TestCase):
+    def test_a_house_is_read_with_its_kind_and_layout(self):
+        from hunter.sources import sreality
+        item = {"hash_id": 1, "advert_name": "Pronájem rodinného domu 4+1 113 m², pozemek 469 m²", "price_czk": 20000,
+                "category_main_cb": {"value": 2}, "category_sub_cb": {"value": 37, "name": "Rodinný"},
+                "locality": {"city_seo_name": "brno", "citypart_seo_name": "chrlice"}}
+        got = sreality._normalise(item, known_ids={"sreality:1"})
+        self.assertEqual((got["layout"], got["area"]), ("4+1", 113.0))     # the house, not its garden
+        self.assertIn("/pronajem/dum/rodinny/", got["url"])
+        self.assertEqual([k for k, _, _ in sreality.KINDS], ["flat", "house"])
+
+    def test_bazos_and_idnes_read_the_house_lists(self):
+        from hunter.sources import bazos, idnes
+        self.assertTrue(any("/pronajmu/dum/" in u for u in bazos.LISTS))
+        self.assertIn("house", dict(idnes.LISTS))
+        self.assertTrue(idnes.LINK.search('href="https://reality.idnes.cz/detail/pronajem/dum/brno-jamy/6b21b075328e784162017b24/"'))
+
+    def test_someone_looking_for_a_house_is_out(self):
+        from hunter.score import reject_reason
+        import run
+        cfg = run.load_config()
+        wanted = {"rent": 10000, "title": "Dlouhodobý pronájem", "description": "Dobrý den, shánime v Jihomoravském kraji dlouhodobý pronájem domu nebo chalupy s č.p."}
+        self.assertEqual(reject_reason(dict(wanted, total=10000), cfg), "someone looking for a flat")
+        offer = {"rent": 18000, "total": 21000, "title": "Pronájem domu", "description": "Hledáme spolehlivého nájemníka pro pronájem domu 4+1 v Komíně."}
+        self.assertNotEqual(reject_reason(offer, cfg), "someone looking for a flat")
+        asked = {"rent": 20000, "total": 23000, "title": "Pronájem bytu 2+kk 58 m²", "description": "Hledáte k pronájmu plně vybavený byt s výbornou dostupností do centra?"}
+        self.assertNotEqual(reject_reason(asked, cfg), "someone looking for a flat")
+
+
+class UlovdomovTailTest(unittest.TestCase):
+    OFFER = {"id": 1, "rentalPrice": {"value": 18990}, "priceNote": "+ 4 000 Kč za energie, služby a Internet, + provize RK",
+             "description": "Krásný byt.\nZálohy za energie, služby a Internet: 4 000 Kč\n\n - - - - - - - - - -\n\n"
+                            "Poznámka k ceně: + 4 000 Kč za energie, služby a Internet, + provize RK\nMěsíční poplatky: 0 Kč\nProvize: Ano\n"}
+
+    def test_the_sites_closing_rows_are_read_once_and_still_mark_the_agency(self):
+        from hunter.sources import ulovdomov
+        got = ulovdomov._normalise(dict(self.OFFER))
+        self.assertEqual(got["fees"], 4000)               # not 8 000: the note and its copy are one payment
+        self.assertIs(got["private"], False)              # "+ provize RK" in the cut rows still marks the agency
+        self.assertNotIn("Poznámka k ceně", got["description"])
+
+    def test_the_advert_s_own_text_after_a_note_line_is_kept(self):
+        from hunter.sources import ulovdomov
+        offer = dict(self.OFFER, description="Poznámka k ceně: vše včetně.\nByt má velký balkon a sklep.")
+        self.assertIn("balkon", ulovdomov._normalise(offer)["description"])
+
+
+class NamedFeeTest(unittest.TestCase):
+    def test_an_advert_that_names_a_fee_is_an_agency_one(self):
+        import run
+        from hunter.score import evaluate
+        from hunter.agency import read
+        item = dict(read("Provize RK: 1 měsíční nájem"), id="bazos:1", source="bazos", title="Pronájem bytu 2+1", rent=18000, fees=3000,
+                    fees_known=True, area=60, layout="2+1", private=True, first_seen="2026-12-20T10:00:00+00:00", active=True)
+        evaluate(item, run.load_config())
+        self.assertIs(item["private"], False)
+        self.assertNotIn("no agency", [p[0] for p in item["score_parts"]])

@@ -9,15 +9,15 @@ import html as htmllib
 import re
 
 from ..http import get_text
-from .. import fees
+from .. import agency, fees
 from ..text import rented_by_room, contact, fold, furnishing, outdoor_flags, parse_area, parse_layout
 
-LIST = "https://reality.idnes.cz/s/pronajem/byty/brno/"
+LISTS = [("flat", "https://reality.idnes.cz/s/pronajem/byty/brno/"), ("house", "https://reality.idnes.cz/s/pronajem/domy/brno/")]
 PAGES = 30   # 25 adverts a page; the loop stops at the first page that brings nothing new
 # Raise this when _details reads something new: stored adverts are then read again once.
-PARSER = 4
+PARSER = 6
 CARD_SPLIT = '<div class="c-products__item'
-LINK = re.compile(r'href="(https://reality\.idnes\.cz/detail/pronajem/byt/[^"]*/([0-9a-f]{24})/)"')
+LINK = re.compile(r'href="(https://reality\.idnes\.cz/detail/pronajem/(?:byt|dum)/[^"]*/([0-9a-f]{24})/)"')
 
 
 def _clean(s):
@@ -31,13 +31,17 @@ def _first(pattern, text):
 
 def fetch(cfg, known_ids):
     out, seen = [], set()
-    for page in range(PAGES):
-        html = get_text(LIST + (f"?page={page}" if page else ""))
+    for kind, url, page in ((k, u, p) for k, u in LISTS for p in range(PAGES)):
+        if (kind, url) in seen:
+            continue    # this list has ended
+        html = get_text(url + (f"?page={page}" if page else ""))
         cards = [parse_card(c) for c in html.split(CARD_SPLIT)[1:]]
         new = [c for c in cards if c and c["id"] not in seen]
         if not new:
-            break
+            seen.add((kind, url))
+            continue
         for item in new:
+            item["kind"] = kind
             seen.add(item["id"])
             if item["id"] not in known_ids:
                 details = _details(item["url"], item["rent"])
@@ -100,6 +104,11 @@ def _furnished_row(value):
     return "no" if v.startswith(("nezariz", "nevybav")) else "part" if "castecne" in v else "yes" if re.search(r"zarizen|vybaven", v) else None
 
 
+def _raw_desc(page):
+    m = re.search(r'class="b-desc[^"]*"[^>]*>(.*?)</div>', page, re.S)
+    return m.group(1) if m else ""
+
+
 def read_advert(page, rent=None):
     """The fields only the advert's own page has."""
     rows = {fold(_clean(k)): _clean(v) for k, v in re.findall(r"<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>", page, re.S)}
@@ -112,6 +121,9 @@ def read_advert(page, rent=None):
         # total is worked out from it when scoring.
         **fees.read(notes=notes, text=desc, rent=rent or None),
         "fees_note": " · ".join(notes) or None,
+        # The description's own line breaks: without them "kauce … včetně služeb<br>Provize RK: 1 nájem" runs together.
+        **agency.read("\n".join([*notes, *(f"{k}: {v}" for k, v in rows.items() if "proviz" in k),
+                                 *(_clean(x) for x in re.split(r"<br\s*/?>|</p>|</li>", _raw_desc(page)))])),
         "area": parse_area(rows.get("uzitna plocha", "").replace("m 2", "m2")),
         "furnished": _furnished_row(rows.get("vybaveni")) or furnishing(desc),
         "available_from": _iso(rows.get("datum nastehovani")),

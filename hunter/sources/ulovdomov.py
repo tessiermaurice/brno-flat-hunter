@@ -4,8 +4,8 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 from ..http import final_url, post_json
-from .. import fees
-from ..text import rented_by_room, contact, furnishing, looks_like_agency
+from .. import agency, fees
+from ..text import rented_by_room, contact, furnishing, looks_like_agency, parse_layout
 
 API = "https://ud.api.ulovdomov.cz/v1/offer/find?page={page}&perPage=20&sorting=latest"
 # Rough box around the city of Brno. The API filters on map bounds.
@@ -24,12 +24,13 @@ LAYOUTS = {
 
 def fetch(cfg, known_ids):
     out = []
-    for page in range(1, PAGES + 1):
-        data = post_json(API.format(page=page), {"offerType": "rent", "propertyType": "flat", "bounds": BRNO})
-        offers = (data.get("data") or {}).get("offers") or []
-        out += [_normalise(o) for o in offers]
-        if page >= (data.get("extraData") or {}).get("totalPages", 0) or not offers:
-            break
+    for kind in ("flat", "house"):
+        for page in range(1, PAGES + 1):
+            data = post_json(API.format(page=page), {"offerType": "rent", "propertyType": kind, "bounds": BRNO})
+            offers = (data.get("data") or {}).get("offers") or []
+            out += [dict(_normalise(o), kind=kind) for o in offers]
+            if page >= (data.get("extraData") or {}).get("totalPages", 0) or not offers:
+                break
     slot = _slot()
     for it in out:
         # Opening every old advert on every scan would be thousands of requests a day. An advert is
@@ -71,6 +72,12 @@ def _normalise(o):
     conv = set(o.get("convenience") or [])
     note = o.get("priceNote") or ""
     desc = o.get("description") or ""
+    # The site adds its own price fields under the advert's text ("Poznámka k ceně: + 4 000 Kč ..., Měsíční poplatky:
+    # 0 Kč, Provize: Ano"). The note is read on its own, so the copy is cut off: read twice, one payment became two.
+    # Only that closing block is cut: the note line and the site's own rows after it, to the end of the text.
+    tail = re.search(r"\r?\n(?:[ \t]*(?:-[ \t]*){3,}\r?\n\s*)?Poznámka k ceně:[^\n]*(?:\r?\n(?:Měsíční poplatky|Provize|Kauce|Vratná kauce)[^\n]*)*\s*$", desc)
+    said_fee = desc[tail.start():] if tail else ""
+    desc = desc[:tail.start()].rstrip() if tail else desc
     stated = (o.get("monthlyFeesPrice") or {}).get("value") if isinstance(o.get("monthlyFeesPrice"), dict) else o.get("monthlyFeesPrice")
     rent = int((o.get("rentalPrice") or {}).get("value") or 0)
     # The site's own "monthly fees" field when it is filled in; the price note and the text say what
@@ -88,14 +95,16 @@ def _normalise(o):
         **money,
         "fees_note": note or None,
         "area": o.get("area"),
-        "layout": LAYOUTS.get(o.get("disposition")),
+        "layout": LAYOUTS.get(o.get("disposition")) or parse_layout(o.get("title")),
         "district": ", ".join(
             x for x in [(o.get("villagePart") or {}).get("title"), (o.get("street") or {}).get("title")] if x
         ),
         "city": (o.get("village") or {}).get("title"),
         "lat": gps.get("lat"),
         "lon": gps.get("lng"),
-        "private": bool(o.get("isNoCommission")) or not looks_like_agency(desc),
+        # The site's closing rows ("Provize: Ano", "+ provize RK") say whether an agency lets it: read them here too.
+        "private": bool(o.get("isNoCommission")) or not looks_like_agency(f"{note}\n{desc}\n{said_fee}"),
+        **agency.read(f"{note}\n{desc}\n{said_fee}", none=bool(o.get("isNoCommission"))),
         "outdoor": bool(conv & {"balcony", "loggia", "terrace"}),
         "garden": "garden" in conv,
         "furnished": furnishing(f"{o.get('title') or ''} {desc}"),
