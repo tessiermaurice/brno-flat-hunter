@@ -27,7 +27,8 @@ def fmt_item(it, rank=None):
     return (
         f"{head}*{it['score']}/100* {it.get('layout')}, {area} m²{outdoor}\n"
         f"{_n(it['total'])} Kč/month all in{est}, rent {_n(it['rent'])}\n"
-        f"{it.get('district') or '?'} ({it['source']})\n"
+        f"{it.get('district') or '?'} ({it['source']}"
+        + (f", {it['days']} days on offer" if it.get("days") is not None else "") + ")\n"
         f"{it['url']}"
     )
 

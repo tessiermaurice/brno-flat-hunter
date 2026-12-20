@@ -6,15 +6,19 @@ page embeds for its own first render (__NEXT_DATA__ apolloCache).
 
 import json
 import re
+from datetime import datetime, timezone
 
 from ..http import get_text
-from ..text import outdoor_flags
+from ..text import furnishing, outdoor_flags
 
 LIST = (
     "https://www.bezrealitky.cz/vypis/nabidka-pronajem/byt/brno"
     "?priceTo={price_to}&surfaceFrom={area}&page={page}"
 )
 PAGES = 8
+# Raise this when _details reads something new: stored adverts are then read again once.
+PARSER = 2
+NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 LAYOUTS = {
     "DISP_2_KK": "2+kk", "DISP_2_1": "2+1", "DISP_3_KK": "3+kk", "DISP_3_1": "3+1",
     "DISP_4_KK": "4+kk", "DISP_4_1": "4+1", "DISP_5_KK": "5+kk", "DISP_5_1": "5+1",
@@ -43,7 +47,12 @@ def fetch(cfg, known_ids):
             break
         for ad in new:
             seen.add(ad["id"])
-            out.append(_normalise(ad, cache))
+            item = _normalise(ad, cache)
+            if item["id"] not in known_ids:
+                # The list has no date; the advert's own page does ("Vystaven 14. 12. 2026").
+                details = _details(item["url"])
+                item.update(details, detail_keys=sorted(details))
+            out.append(item)
         total = next(
             (v.get("totalCount", 0) for k, v in cache.get("ROOT_QUERY", {}).items()
              if k.startswith("listAdverts(") and "discountedOnly" not in k),
@@ -51,6 +60,28 @@ def fetch(cfg, known_ids):
         )
         if page * 15 >= total:
             break
+    return out
+
+
+def _details(url):
+    try:
+        m = NEXT_DATA.search(get_text(url))
+        ad = json.loads(m.group(1))["props"]["pageProps"]["origAdvert"]
+    except Exception as e:  # one broken advert must not stop the run
+        return {"detail_error": str(e)}
+    return read_advert(ad)
+
+
+def read_advert(ad):
+    """The fields only the advert's own page has."""
+    out = {"parser": PARSER}
+    if ad.get("datePosted"):
+        out["published"] = datetime.fromtimestamp(int(ad["datePosted"]), timezone.utc).date().isoformat()
+    equipped = (ad.get("equipped") or "").upper()
+    if equipped:
+        out["furnished"] = "no" if equipped.startswith("NE") else "part" if equipped.startswith("CAST") else "yes"
+    if ad.get("description"):
+        out["description"] = ad["description"][:600]
     return out
 
 
@@ -83,6 +114,7 @@ def _normalise(ad, cache):
         "roommate": bool(ad.get("roommate")),
         "outdoor": outdoor,
         "garden": garden,
+        "furnished": furnishing(" ".join(tags)),   # tags: Vybaveno / Částečně vybaveno / Nevybaveno
         "tags": tags,
         "image": img,
     }

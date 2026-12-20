@@ -1,6 +1,7 @@
 """sreality.cz: the biggest Czech portal. Mostly agencies, some private owners."""
 
 from ..http import get_json
+from ..text import fold, furnishing
 from ..text import parse_area, parse_fees
 
 API = "https://www.sreality.cz/api/v1/estates"
@@ -11,6 +12,8 @@ SEARCH = (
     "&sort=-date&lang=cs&limit=60&offset={offset}"
 )
 PAGES = 6
+# Raise this when the detail parsing changes: every stored advert is then read again once.
+PARSER = 3
 
 
 def _detail_url(item):
@@ -79,7 +82,12 @@ def _details(hash_id):
         "fees_note": note.strip() or None,
         "outdoor": bool(d.get("balcony") or d.get("loggia") or d.get("terrace")),
         "garden": bool(d.get("garden_area")),
+        # The site has its own field (Ano / Ne / Částečně); the advert's words are the fallback.
+        "furnished": {"ano": "yes", "ne": "no", "castecne": "part"}.get(fold((d.get("furnished") or {}).get("name")))
+        or furnishing(desc),
         "floor": d.get("floor_number"),
         "available_from": d.get("ready_date"),
+        "published": d.get("since") or None,
+        "parser": PARSER,
         "description": desc[:600],
     }

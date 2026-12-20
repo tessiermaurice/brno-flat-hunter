@@ -1,8 +1,10 @@
 import re
 import unicodedata
 
-LAYOUT_RE = re.compile(r"\b([1-6])\s*\+\s*(kk|1)\b", re.I)
-AREA_RE = re.compile(r"(\d{2,3}(?:[.,]\d)?)\s*(?:m2|m²|m\^2|metr)", re.I)
+# "3,5+1" is a 3+1 with a small extra room, not a 5+1.
+LAYOUT_RE = re.compile(r"(?<![\d,.])([1-6])(?:[,.]5)?\s*\+\s*(kk|1)\b", re.I)
+# "52,98 m²" is 52.98, not 98.
+AREA_RE = re.compile(r"(?<![\d.,])(\d{2,3}(?:[.,]\d{1,2})?)\s*(?:m2|m²|m\^2|metr)", re.I)
 NUM = r"(\d{1,2}[ \u00a0.]?\d{3})"
 FEES_RE = re.compile(
     r"(?:poplat\w*|služb\w*|zálohy na|záloha na|energi\w*|inkas\w*)[^0-9]{0,40}" + NUM,
@@ -65,3 +67,33 @@ def outdoor_flags(text):
     garden = bool(re.search(r"\b(zahrad|predzahrad)", t))
     outdoor = bool(re.search(r"\b(balkon|lodzi|teras)", t))
     return outdoor, garden
+
+
+UNFURNISHED_RE = re.compile(r"nezarizen|nevybaven|bez nabytku|bez vybaveni|bez zarizeni")
+PART_FURNISHED_RE = re.compile(r"castecne\s+(?:je\s+)?(?:zarizen|vybaven)|(?:zarizen|vybaven)\w*\s+castecne")
+# "vybavena" alone is not enough: nearly every advert says the kitchen is "vybavena".
+FURNISHED_RE = re.compile(
+    r"(?:plne|kompletne|cely|cele)\s+(?:zarizen|vybaven)|\bzarizen\w*\s+byt|\bvybaven\w*\s+byt|byt\s+(?:je\s+)?(?:zarizen|vybaven)|s nabytkem|\bvybaveno\b"
+)
+
+
+def furnishing(text):
+    """"no", "part" or "yes" when the advert says so in words, None when it does not."""
+    t = fold(text)
+    if UNFURNISHED_RE.search(t):
+        return "no"
+    if PART_FURNISHED_RE.search(t):
+        return "part"
+    if FURNISHED_RE.search(t):
+        return "yes"
+    return None
+
+
+def place_pattern(name):
+    """Regex that finds a place name in folded Czech text in any grammatical case.
+
+    'Žabovřesky' must also match 'v Žabovřeskách', 'Černá Pole' also 'na Černých Polích'.
+    """
+    words = re.findall(r"[a-z]+", fold(name))
+    stems = [re.sub(r"[aeiouy]+$", "", w) if len(w) > 3 else w for w in words]
+    return re.compile(r"\b" + r"\w{0,3}\W+".join(map(re.escape, stems)) + r"\w{0,3}\b")

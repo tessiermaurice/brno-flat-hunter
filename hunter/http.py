@@ -19,6 +19,14 @@ def _request(url, data=None, headers=None, timeout=30):
         return r.read().decode("utf-8", errors="replace")
 
 
+def final_url(url, timeout=30):
+    """Where a link ends up after its redirects."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "cs,en;q=0.8"})
+    time.sleep(random.uniform(0.3, 0.8))
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.geturl()
+
+
 def get_text(url, **kw):
     return _request(url, **kw)
 

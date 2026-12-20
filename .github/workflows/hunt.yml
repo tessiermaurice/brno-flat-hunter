@@ -2,10 +2,10 @@ name: hunt
 
 on:
   schedule:
-    # Every 30 minutes from 06:00 to 22:30 Prague time (cron is UTC).
-    - cron: "*/30 5-21 * * *"
-    # Morning digest at 07:00 Prague in winter, 08:00 in summer.
-    - cron: "0 6 * * *"
+    # Twice an hour from early morning to late evening Prague time (cron is UTC).
+    # Not on :00 and :30, when GitHub is busiest and drops or delays the most runs.
+    # The morning summary is sent by the first scan after 07:00 Prague (see config.toml).
+    - cron: "7,37 4-21 * * *"
   workflow_dispatch:
     inputs:
       cmd:
@@ -39,11 +39,10 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          CMD: ${{ inputs.cmd }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python run.py "${{ inputs.cmd }}"
-          elif [ "${{ github.event.schedule }}" = "0 6 * * *" ]; then
-            python run.py scan && python run.py digest
+            python run.py "$CMD"
           else
             python run.py scan
           fi
@@ -53,4 +52,8 @@ jobs:
           git config user.name "flat-hunter"
           git config user.email "flat-hunter@users.noreply.github.com"
           git add data docs
-          git diff --cached --quiet || git commit -m "update listings" && git push
+          git diff --cached --quiet && exit 0
+          git commit -m "update listings"
+          # Someone may have pushed (a config change) while this run was scanning.
+          git pull --rebase
+          git push
