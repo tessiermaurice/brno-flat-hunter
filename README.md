@@ -1,15 +1,15 @@
 # Brno flat hunter
 
-Checks bezrealitky.cz, sreality.cz, ulovdomov.cz and reality.bazos.cz every 30 minutes for
-flats to rent in Brno, scores each one against `config.toml`, and:
+Checks bezrealitky.cz, sreality.cz, ulovdomov.cz, reality.bazos.cz, reality.idnes.cz, flatio.cz
+and svepomocne.cz every hour for flats (and houses) to rent in Brno, scores each one against `config.toml`, and:
 
-- sends a **morning digest** (from 07:00 Prague) of the best new ones,
+- emails a **daily summary** (at 12:00 Prague) of the best new ones,
 - sends an **instant message** when an exceptional flat appears (good ones go in hours),
 - keeps a **search page** (`docs/index.html`): every flat as a pin on a map next to the ranked list,
   with filters (price range, size range, layout, furniture, agency, balcony, days on offer), a shortlist,
   "contacted" marks and notes. Each flat shows where it won points (+) and where it lost them (−).
 
-It runs for free on GitHub Actions. Nothing has to stay on at home.
+It runs on your laptop (Windows Task Scheduler). GitHub only keeps the repo and its saved data.
 
 ## How the score works (0 to 100)
 
@@ -56,8 +56,10 @@ Change any of this in `config.toml`.
 
 ## Setup (about 10 minutes)
 
-1. **Secrets**: repo Settings → Secrets and variables → Actions → New repository secret.
-   Set up at least one channel; every channel that has its secrets set gets the messages.
+1. **Message channels**: put each setting below as a `NAME=value` line in
+   `C:\brno-flat-hunter-local\mail.env` (see "Run it on your laptop"). For a run started on GitHub,
+   the same names go in repo Settings → Secrets and variables → Actions.
+   Set up at least one channel; every channel that has its settings filled in gets the messages.
 
    **WhatsApp (CallMeBot, free)**
    - Open https://www.callmebot.com/blog/free-api-whatsapp-messages/ and add the bot's number
@@ -80,23 +82,34 @@ Change any of this in `config.toml`.
    are secrets and never end up in the repo, only public listing data and your search settings.
    (Or just open `docs/index.html` from the repo.)
 
-3. **Start**: Actions → hunt → Run workflow (`scan`). The first scan takes about 15 minutes because
-   it reads every listing once; later scans only read new ones. Run `digest` to test your messages.
+3. **Start**: run `local\install.ps1` (below). The first scan reads every new listing once; later
+   scans only read new ones. `python run.py digest` tests your messages.
 
-**When things arrive**: scans are asked for twice an hour (at :07 and :37), but GitHub starts
-scheduled jobs late and skips some when it is busy, so expect gaps. The morning digest is therefore
-not tied to one job: the first scan at or after 07:00 Prague time sends it, once a day
-(`digest_hour` in `config.toml`). If a message cannot be sent, the scan is still saved, the job goes
-red, and an instant alert is tried again on the next scan.
+**When things arrive**: the laptop scans every hour from 07:00 to 23:00 while it is on. The daily
+summary is not tied to one run: the first scan at or after 12:00 Prague time sends it, once a day
+(`digest_hour` in `config.toml`), so a laptop that was off at noon sends it when it is back. If a
+message cannot be sent, the scan is still saved and the summary or alert is tried again next run.
 
-**GitHub minutes**: unlimited on a public repo. A private repo gets 2 000 free minutes a month,
-which twice-an-hour scanning uses up; there, change `7,37` to `7` in
-`.github/workflows/hunt.yml` to scan hourly.
+GitHub no longer scans on a timer (its scheduled runs were skipped for hours, and idnes refused it).
+The workflow can still be started by hand: Actions → hunt → Run workflow.
 
 Shortlist marks and notes on the page are saved in your browser (localStorage), so use the
 same browser/phone to follow up.
 
-## Run it on your own computer
+## Run it on your laptop (Windows)
+
+1. Install once (from this folder):
+   `powershell -ExecutionPolicy Bypass -File local\install.ps1`
+   It makes `C:\brno-flat-hunter-local\` with the bot's own copy of the repo (`repo\`), so the bot never
+   touches your working copy, and a scheduled task "Brno flat bot" that runs `local\run.ps1` every hour.
+2. Open `C:\brno-flat-hunter-local\mail.env` in Notepad and fill in `SMTP_USER`, `SMTP_PASSWORD`
+   (a Gmail app password) and `MAIL_TO`. That file stays on the laptop, never in the repo.
+3. Each run pulls the latest code and `config.toml` from GitHub, scans, emails, and pushes the new
+   listings and page back. `C:\brno-flat-hunter-local\bot.log` has one line per run.
+
+Change your search in `config.toml` and push it; the next run picks it up.
+
+By hand:
 
 ```bash
 python run.py scan     # fetch + score + rebuild the page (+ the day's summary if it is due)
