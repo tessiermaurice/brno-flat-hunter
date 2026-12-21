@@ -123,6 +123,6 @@ Python 3.11+, no packages to install.
 ## When something breaks
 
 Sites change their pages. Each run records per site how many listings it read, or why it
-failed, in `data/listings.json` → `runs`, and the morning message says which site could not be
+failed, in `data/listings.json` → `runs`, and the daily summary says which site could not be
 read. A failing site never marks its flats as gone. The fix is usually in one file under
 `hunter/sources/`.

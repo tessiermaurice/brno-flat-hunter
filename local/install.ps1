@@ -31,6 +31,10 @@ $action = New-ScheduledTaskAction -Execute "powershell.exe" `
 $trigger = New-ScheduledTaskTrigger -Daily -At 07:00
 $hourly = New-ScheduledTaskTrigger -Once -At 07:00 -RepetitionInterval (New-TimeSpan -Hours 1) -RepetitionDuration (New-TimeSpan -Hours 16)
 $trigger.Repetition = $hourly.Repetition
+# Keep a run that is still going at 23:00, and keep 07:00 local all year (no UTC "Z",
+# which would shift the hours by one in summer time).
+$trigger.Repetition.StopAtDurationEnd = $false
+$trigger.StartBoundary = (Get-Date "07:00").ToString("s")
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -ExecutionTimeLimit (New-TimeSpan -Minutes 50) -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName $task -Action $action -Trigger $trigger -Settings $settings -Force `
