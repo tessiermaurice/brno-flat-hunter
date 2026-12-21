@@ -1,7 +1,7 @@
 """Brno flat hunter.
 
   python run.py scan     fetch all sites, update data + page, instant alert for great new flats,
-                         and send the morning summary if today's has not gone out yet
+                         and send the daily summary if today's has not gone out yet
   python run.py digest   send the summary right now (to test your messages)
   python run.py page     rebuild the page from stored data only
 """
@@ -120,11 +120,11 @@ def digest(cfg, state):
     warn = f"\n\n(could not read: {', '.join(broken)})" if broken else ""
     if top:
         more = f"\n\n+{len(fresh) - len(top)} more on the page" if len(fresh) > len(top) else ""
-        text = f"Good morning! {len(fresh)} new flats worth a look:\n\n" + "\n\n".join(
+        text = f"Today's flats: {len(fresh)} new ones worth a look:\n\n" + "\n\n".join(
             notify.fmt_item(r, i + 1) for i, r in enumerate(top)
         ) + more + warn
     else:
-        text = "Good morning! No new flats matching your search since yesterday." + warn
+        text = "No new flats matching your search since the last summary." + warn
     if notify.send(f"Brno flats: {len(fresh)} new", text):
         state["last_digest"] = store.now()
     # With no channel set up nothing was delivered, so those flats stay "new"

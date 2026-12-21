@@ -1,11 +1,9 @@
 name: hunt
 
+# The bot runs on the laptop (local/run.ps1). GitHub only keeps the repo, so there is
+# no timer here any more: this job runs only when started by hand (Actions -> hunt ->
+# Run workflow), as a spare if the laptop is away.
 on:
-  schedule:
-    # Twice an hour from early morning to late evening Prague time (cron is UTC).
-    # Not on :00 and :30, when GitHub is busiest and drops or delays the most runs.
-    # The morning summary is sent by the first scan after 07:00 Prague (see config.toml).
-    - cron: "7,37 4-21 * * *"
   workflow_dispatch:
     inputs:
       cmd:

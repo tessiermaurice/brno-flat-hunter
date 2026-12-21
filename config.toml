@@ -5,7 +5,7 @@
 # say what the fees are, they are estimated (see fee_estimate below).
 comfortable_max = 25000   # happy up to here
 hard_max = 28000          # only if the flat is really great
-# A flat between comfortable_max and hard_max is only sent to WhatsApp
+# A flat between comfortable_max and hard_max is only sent as an alert
 # when its score is at least this high.
 over_budget_min_score = 75
 
@@ -79,7 +79,7 @@ private_owner = 8
 unfurnished = 6
 part_furnished = 3
 # true = agency listings are dropped completely.
-# false = kept on the page, scored lower, never sent to WhatsApp.
+# false = kept on the page, scored lower, never sent as an alert.
 exclude_agencies = false
 # You do not want a flat under the roof (sloped ceilings). Points off when the advert says so,
 # and a few when it only says top floor, which is often, but not always, under the roof.
@@ -99,9 +99,9 @@ zero_at_days = 30
 marks = [{ name = "Ečerova 6, Bystrc", lat = 49.2193241, lon = 16.5100394 }]
 
 [alerts]
-# Morning digest: listings first seen since the last digest.
+# Daily summary: listings first seen since the last one.
 # Sent by the first scan at or after this hour, Prague time, once a day.
-digest_hour = 7
+digest_hour = 12
 digest_min_score = 55
 digest_max_items = 10
 # Instant message for an exceptional new flat (good flats go fast).

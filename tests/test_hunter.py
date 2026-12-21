@@ -208,11 +208,12 @@ class DigestTimeTest(unittest.TestCase):
 
     def test_summary_goes_out_once_a_day_even_when_the_run_is_late(self):
         import run
-        self.assertFalse(run.digest_due(CFG, {}, self.utc(2026, 12, 20, 5, 37)))            # 06:37 Prague
-        self.assertTrue(run.digest_due(CFG, {}, self.utc(2026, 12, 20, 6, 7)))              # 07:07 Prague
+        cfg = {**CFG, "alerts": {**CFG["alerts"], "digest_hour": 7}}  # whatever config.toml says
+        self.assertFalse(run.digest_due(cfg, {}, self.utc(2026, 12, 20, 5, 37)))            # 06:37 Prague
+        self.assertTrue(run.digest_due(cfg, {}, self.utc(2026, 12, 20, 6, 7)))              # 07:07 Prague
         sent = {"last_digest": "2026-12-20T06:08:00+00:00"}
-        self.assertFalse(run.digest_due(CFG, sent, self.utc(2026, 12, 20, 11, 56)))
-        self.assertTrue(run.digest_due(CFG, sent, self.utc(2026, 12, 21, 11, 56)))          # run came hours late
+        self.assertFalse(run.digest_due(cfg, sent, self.utc(2026, 12, 20, 11, 56)))
+        self.assertTrue(run.digest_due(cfg, sent, self.utc(2026, 12, 21, 11, 56)))          # run came hours late
 
 
 class UlovdomovDeadAdvertTest(unittest.TestCase):
