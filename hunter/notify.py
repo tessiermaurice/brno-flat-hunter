@@ -73,7 +73,12 @@ def _email(subject, text, user, password, to):
     msg["Subject"], msg["From"], msg["To"] = subject, user, to
     host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
     with smtplib.SMTP_SSL(host, int(os.environ.get("SMTP_PORT", "465")), timeout=30) as s:
-        s.login(user, password)
+        try:
+            s.login(user, password)
+        except (smtplib.SMTPAuthenticationError, smtplib.SMTPServerDisconnected):
+            # Gmail answers a wrong app password with 535 and then often just hangs up.
+            raise RuntimeError(f"Gmail refused the login for {user} (wrong address or app password?) "
+                               "or the connection dropped") from None
         s.send_message(msg)
 
 

@@ -101,7 +101,7 @@ marks = [{ name = "Ečerova 6, Bystrc", lat = 49.2193241, lon = 16.5100394 }]
 [alerts]
 # Daily summary: listings first seen since the last one.
 # Sent by the first scan at or after this hour, Prague time, once a day.
-digest_hour = 12
+digest_hour = 7
 digest_min_score = 55
 digest_max_items = 10
 # Instant message for an exceptional new flat (good flats go fast).

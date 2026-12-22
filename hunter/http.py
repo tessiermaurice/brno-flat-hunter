@@ -12,14 +12,20 @@ UA = (
 )
 
 
+ATTEMPTS = 6
+
+
 def _request(url, data=None, headers=None, timeout=30):
     # gzip: smaller pages, and some sites drop long uncompressed answers half way.
     h = {"User-Agent": UA, "Accept-Language": "cs,en;q=0.8", "Accept-Encoding": "gzip"}
     h.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=h)
-    for attempt in (1, 2, 3):
+    # idnes drops about one answer in four, sometimes several in a row, so a dropped
+    # connection is tried up to 6 times, waiting longer each time (under a minute in all,
+    # so a scan on a bad connection still ends well inside the laptop task's 50 minutes).
+    for attempt in range(1, ATTEMPTS + 1):
         # Be polite: these are other people's servers and we only need a few pages.
-        time.sleep(random.uniform(0.6, 1.4) * attempt)
+        time.sleep(random.uniform(0.6, 1.4) * (1 if attempt == 1 else min(10, 2 ** attempt)))
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 body = r.read()
@@ -29,7 +35,7 @@ def _request(url, data=None, headers=None, timeout=30):
         except urllib.error.HTTPError:
             raise   # the site answered (404, 500...): asking again would not change it
         except (http.client.IncompleteRead, ConnectionError, TimeoutError, EOFError, gzip.BadGzipFile, urllib.error.URLError):
-            if attempt == 3:
+            if attempt == ATTEMPTS:
                 raise   # a connection that keeps dropping is reported; a single drop is retried
 
 
