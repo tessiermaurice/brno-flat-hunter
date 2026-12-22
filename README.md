@@ -3,7 +3,7 @@
 Checks bezrealitky.cz, sreality.cz, ulovdomov.cz, reality.bazos.cz, reality.idnes.cz, flatio.cz
 and svepomocne.cz every hour for flats (and houses) to rent in Brno, scores each one against `config.toml`, and:
 
-- emails a **daily summary** (at 12:00 Prague) of the best new ones,
+- emails a **daily summary** (at 07:00 Prague) of the best new ones,
 - sends an **instant message** when an exceptional flat appears (good ones go in hours),
 - keeps a **search page** (`docs/index.html`): every flat as a pin on a map next to the ranked list,
   with filters (price range, size range, layout, furniture, agency, balcony, days on offer), a shortlist,
@@ -86,8 +86,8 @@ Change any of this in `config.toml`.
    scans only read new ones. `python run.py digest` tests your messages.
 
 **When things arrive**: the laptop scans every hour from 07:00 to 23:00 while it is on. The daily
-summary is not tied to one run: the first scan at or after 12:00 Prague time sends it, once a day
-(`digest_hour` in `config.toml`), so a laptop that was off at noon sends it when it is back. If a
+summary is not tied to one run: the first scan at or after 07:00 Prague time sends it, once a day
+(`digest_hour` in `config.toml`), so a laptop that was off at 07:00 sends it when it is back. If a
 message cannot be sent, the scan is still saved and the summary or alert is tried again next run.
 
 GitHub no longer scans on a timer (its scheduled runs were skipped for hours, and idnes refused it).
@@ -102,8 +102,10 @@ same browser/phone to follow up.
    `powershell -ExecutionPolicy Bypass -File local\install.ps1`
    It makes `C:\brno-flat-hunter-local\` with the bot's own copy of the repo (`repo\`), so the bot never
    touches your working copy, and a scheduled task "Brno flat bot" that runs `local\run.ps1` every hour.
-2. Open `C:\brno-flat-hunter-local\mail.env` in Notepad and fill in `SMTP_USER`, `SMTP_PASSWORD`
-   (a Gmail app password) and `MAIL_TO`. That file stays on the laptop, never in the repo.
+2. Email: make a Gmail app password (https://myaccount.google.com/apppasswords), then run
+   `powershell -ExecutionPolicy Bypass -File local\set-mail.ps1`. It asks for the address and the
+   password, checks them with Gmail, sends a test email and only then saves them in
+   `C:\brno-flat-hunter-local\mail.env`. That file stays on the laptop, never in the repo.
 3. Each run pulls the latest code and `config.toml` from GitHub, scans, emails, and pushes the new
    listings and page back. `C:\brno-flat-hunter-local\bot.log` has one line per run.
 
