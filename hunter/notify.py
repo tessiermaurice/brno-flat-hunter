@@ -77,7 +77,8 @@ def _email(subject, text, user, password, to):
             s.login(user, password)
         except (smtplib.SMTPAuthenticationError, smtplib.SMTPServerDisconnected):
             # Gmail answers a wrong app password with 535 and then often just hangs up.
-            raise RuntimeError(f"Gmail refused the login for {user}: the app password is wrong or was deleted") from None
+            raise RuntimeError(f"Gmail refused the login for {user} (wrong address or app password?) "
+                               "or the connection dropped") from None
         s.send_message(msg)
 
 

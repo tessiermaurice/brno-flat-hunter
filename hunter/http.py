@@ -21,10 +21,11 @@ def _request(url, data=None, headers=None, timeout=30):
     h.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=h)
     # idnes drops about one answer in four, sometimes several in a row, so a dropped
-    # connection is tried up to 6 times, waiting longer each time (about a minute in all).
+    # connection is tried up to 6 times, waiting longer each time (under a minute in all,
+    # so a scan on a bad connection still ends well inside the laptop task's 50 minutes).
     for attempt in range(1, ATTEMPTS + 1):
         # Be polite: these are other people's servers and we only need a few pages.
-        time.sleep(random.uniform(0.6, 1.4) * (1 if attempt == 1 else min(30, 2 ** attempt)))
+        time.sleep(random.uniform(0.6, 1.4) * (1 if attempt == 1 else min(10, 2 ** attempt)))
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 body = r.read()
