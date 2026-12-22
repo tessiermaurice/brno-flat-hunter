@@ -87,7 +87,8 @@ Change any of this in `config.toml`.
 
 **When things arrive**: the laptop scans every hour from 07:00 to 23:00 while it is on. The daily
 summary is not tied to one run: the first scan at or after 07:00 Prague time sends it, once a day
-(`digest_hour` in `config.toml`), so a laptop that was off at 07:00 sends it when it is back. If a
+(`digest_hour` in `config.toml`). A sleeping laptop wakes itself for each run (wake timers on), waits
+for Wi-Fi, and goes back to sleep afterwards; one that was switched off sends it when it is back. If a
 message cannot be sent, the scan is still saved and the summary or alert is tried again next run.
 
 GitHub no longer scans on a timer (its scheduled runs were skipped for hours, and idnes refused it).
