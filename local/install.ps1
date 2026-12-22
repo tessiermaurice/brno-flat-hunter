@@ -35,7 +35,9 @@ $trigger.Repetition = $hourly.Repetition
 # which would shift the hours by one in summer time).
 $trigger.Repetition.StopAtDurationEnd = $false
 $trigger.StartBoundary = (Get-Date "07:00").ToString("s")
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+# -WakeToRun: a laptop asleep at run time wakes up for it (needs wake timers allowed:
+#   powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 1, same with /setdcvalueindex).
+$settings = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -ExecutionTimeLimit (New-TimeSpan -Minutes 50) -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName $task -Action $action -Trigger $trigger -Settings $settings -Force `
     -Description "Scans for Brno flats every hour and emails the daily summary" | Out-Null

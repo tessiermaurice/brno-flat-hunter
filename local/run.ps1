@@ -22,6 +22,16 @@ if ($here -ne $repo) {
 }
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+# The task may have just woken the laptop from sleep: keep it awake until this run is
+# done (Windows lets it sleep again afterwards), and give Wi-Fi up to 3 minutes to reconnect.
+Add-Type -Namespace FlatBot -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags);'
+[void][FlatBot.Power]::SetThreadExecutionState([uint32]"0x80000001")   # continuous + system required
+for ($i = 0; $i -lt 36; $i++) {
+    $tcp = New-Object System.Net.Sockets.TcpClient
+    try { if ($tcp.ConnectAsync("github.com", 443).Wait(4000)) { $tcp.Close(); break } } catch { }
+    $tcp.Close(); Start-Sleep 5
+}
 $env:PYTHONIOENCODING = "utf-8"
 
 function Write-Log($text) {
