@@ -94,7 +94,7 @@ def fmt_item(it, rank=None):
     if shown:
         lines.append("Points: " + " · ".join(shown))
     if it.get("several_flats"):
-        lines.append("Note: the advert offers two flats; this is the first one it describes")
+        lines.append("Note: the advert offers more than one flat; this is the first one it describes")
 
     c = it.get("contact") or {}
     reach = [x for x in [c.get("name"), c.get("company"), *(c.get("phones") or []), *(c.get("emails") or [])] if x]
