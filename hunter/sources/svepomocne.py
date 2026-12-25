@@ -29,7 +29,7 @@ SITE = "https://www.realitysvepomocne.cz"
 LIST = SITE + "/mesto/brno"
 PAGES = 15   # 10 adverts a page, 7 pages in December 2026; a page past the last comes back empty, which ends the loop
 # Raise this when read_advert reads something new: stored adverts are then read again once.
-PARSER = 1
+PARSER = 2
 # The site's first few thousand adverts (numbers up to about 24 000; today's are past 170 000) are still listed
 # with the rents of years ago: a 2+kk of 47 m² for 13 000 Kč. They are not offers any more.
 OLD = 100000
@@ -37,6 +37,9 @@ CARD_SPLIT = '<div class="item-listing-wrap'
 LINK = re.compile(r'<h2 class="item-title">\s*<a href="(/nemovitost/([^"]+))"[^>]*>(.*?)</a>', re.S)
 # Not part of an address line a person would say: the county, the region, the postcode, the country.
 NOT_PLACE = re.compile(r"okres |.* kraj$|\d{3} ?\d{2}$|cesko$|czechia$|southeast$|jihovychod$|brno$")
+# An owner with two flats may put both in one advert ("Dispozice: 1+kk, 2+kk"), one after the other in the text.
+# The price boxes are the first flat's, so only the text up to where the second one starts is read.
+NEXT_FLAT = re.compile(r"(?:nabízíme|nabízím|pronajímáme) (?:také|i|ještě)\b|\bdále nabízíme|\b(?:další|druhý) byt\b", re.I)
 # Brno's quarters. An address that names only these and a district has no street in it.
 QUARTERS = {fold(q.strip()) for q in (
     "Bohunice, Bosonohy, Brněnské Ivanovice, Bystrc, Černá Pole, Černovice, Chrlice, Dolní Heršpice, Dvorska, Holásky, "
@@ -207,14 +210,19 @@ def read_advert(page, rent=None, charges=None):
     if 'id="property-features-wrap"' in page:
         equipment = " ".join(_clean(x) for x in re.findall(r"<li>(.*?)</li>", page.split('id="property-features-wrap"')[1].split("</ul>")[0], re.S))
     notes = [f"{label}: {costs[key]:,} Kč".replace(",", " ") for key, label in (("poplatky", "Poplatky"), ("kauce", "Kauce")) if costs.get(key)]
+    several = len(re.findall(r"\d\s*\+\s*(?:kk|\d)", rows.get("dispozice", ""))) > 1
+    if several:
+        cut = NEXT_FLAT.search(desc)
+        desc = desc[:cut.start()].rstrip() if cut else desc
     outdoor, garden = outdoor_flags(f"{desc} {equipment}")
     out = {
         "parser": PARSER,
         # "Poplatky" is a field of the site's own form; an owner who left it at 0 may still name the charges in the text.
         **fees.read(text=desc, rent=rent or None, stated=costs.get("poplatky") or charges or None),
         "fees_note": " · ".join(notes) or None,
-        "area": parse_area(rows.get("celkova podlahova plocha", "")),
-        "layout": parse_layout(rows.get("dispozice", "")),
+        # With no size field filled in, the owner's text usually says it ("nový byt 1,5+kk (40 m²)").
+        "area": parse_area(rows.get("celkova podlahova plocha", "")) or parse_area(desc),
+        "layout": (parse_layout(desc) if several else None) or parse_layout(rows.get("dispozice", "")),
         "furnished": _furnished_row(rows.get("zarizeni")) or furnishing(desc),
         "description": desc[:600],
         # Whatever the owner wrote into the text; the site itself shows a contact only to paying members.
@@ -224,6 +232,8 @@ def read_advert(page, rent=None, charges=None):
     }
     if rented_by_room(desc):
         out["roommate"] = True
+    if several:
+        out["several_flats"] = True   # said on the page: the other flat of the advert is not scored
     floor = re.match(r"-?\d+$", rows.get("podlazi", ""))
     if floor:
         out["floor"] = int(floor.group(0))
