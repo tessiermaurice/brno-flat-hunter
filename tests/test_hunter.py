@@ -516,3 +516,34 @@ class NamedFeeTest(unittest.TestCase):
         evaluate(item, run.load_config())
         self.assertIs(item["private"], False)
         self.assertNotIn("no agency", [p[0] for p in item["score_parts"]])
+
+
+class TwoFlatsOneAdvertTest(unittest.TestCase):
+    PAGE = """<h1>Pronájem bytu</h1><div id="property-detail-wrap"><ul>
+    <li><strong>Dispozice:</strong><span><span>1+kk</span>, <span>2+kk</span></span></li></ul></div>
+    <table><tr><th>Nájemné</th><td>22 000 Kč</td></tr><tr><th>Poplatky</th><td>4 000 Kč</td></tr></table>
+    <div id="property-description-wrap"><div class="block-content-wrap"><p>Nabízíme nový byt 1,5+kk (40 m²) s lodžií.
+    Měsíční nájem: 22 000 Kč, zálohy 4 000 Kč. Nabízíme také nový byt 1+kk (28 m²) s předzahrádkou (31 m²).
+    Měsíční nájem: 18 000 Kč</p></div></div>"""
+
+    def test_only_the_first_flat_is_read(self):
+        from hunter.sources import svepomocne
+        r = svepomocne.read_advert(self.PAGE, 22000, 4000)
+        self.assertEqual(r["area"], 40.0)          # not missing, not the second flat's 28
+        self.assertFalse(r.get("garden"))          # the front garden is the other flat's
+        self.assertTrue(r["outdoor"])              # the loggia
+        self.assertIsNone(r.get("rent_in_text"))   # 18 000 belongs to the other flat
+        self.assertTrue(r["several_flats"])
+
+
+class EmailLinesTest(unittest.TestCase):
+    def test_a_flat_shows_size_price_split_agency_and_points(self):
+        from hunter import notify
+        it = {"id": "sreality:1", "source": "sreality", "url": "https://x", "score": 60, "layout": "2+1", "area": 70,
+              "outdoor": True, "furnished": "no", "rent": 17000, "total": 21000, "fees": 4000, "fees_known": True,
+              "private": False, "district": "Veveří", "days": 3,
+              "score_parts": [["size", 15, 35, "size"], ["agency", 0, 8, "owner"], ["under the roof", -12, 0, "roof"]]}
+        text = notify.fmt_item(it, 1)
+        for words in ("70 m²", "rent 17 000 + fees and energy 4 000", "Agency, fee not stated: expect about 20 600 Kč",
+                      "size 15/35", "under the roof -12", "unfurnished"):
+            self.assertIn(words, text)
